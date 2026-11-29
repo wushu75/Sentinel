@@ -643,8 +643,9 @@ const threats = [
 ];
 
 /* ── Modal ── */
-function openSimulatedModal(t) {
+function openSimulatedModal(t, idx) {
   if (!t || !t.detail) return;
+  idx = idx || 0;
   const d = t.detail;
   const overlay = document.getElementById('modalOverlay');
   const modal = document.getElementById('modalContent');
@@ -792,7 +793,7 @@ function openModal(idx) {
 
   // Fall back to simulated threat data
   const t = threats[idx]; if (!t || !t.detail) return;
-  openSimulatedModal(t);
+  openSimulatedModal(t, idx);
 }
 
 function openLiveModal(alert) {
