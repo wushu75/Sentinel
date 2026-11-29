@@ -422,10 +422,19 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
         <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">v2.4.1-uk</span>
       </div>
     </div>
-    <button class="start-demo-btn" id="startBtn" onclick="runDemo()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Run threat simulation
-    </button>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px">
+      <button class="start-demo-btn" id="startBtn" onclick="runDemo()" style="margin:0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Run threat simulation
+      </button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);cursor:pointer">
+          <input type="checkbox" id="liveToggle" style="accent-color:var(--teal)">
+          <span>Live mode</span>
+          <span id="liveStatus" style="font-size:10px;padding:2px 6px;border-radius:4px;background:var(--card);color:var(--muted)">checking…</span>
+        </label>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -634,8 +643,8 @@ const threats = [
 ];
 
 /* ── Modal ── */
-function openModal(idx) {
-  const t = threats[idx]; if (!t || !t.detail) return;
+function openSimulatedModal(t) {
+  if (!t || !t.detail) return;
   const d = t.detail;
   const overlay = document.getElementById('modalOverlay');
   const modal = document.getElementById('modalContent');
@@ -697,7 +706,34 @@ document.getElementById('modalOverlay').addEventListener('click', function(e) {
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
 
 /* ── Demo engine ── */
+const API_BASE = 'http://localhost:8000';
 let demoRunning = false, blocked = 0, investigating = 0, critical = 0, alertTotal = 0;
+let apiAvailable = false;
+let liveAlerts = []; // stores live API alerts for modal clicks
+
+// Check if the backend API is running
+async function checkAPI() {
+  const status = document.getElementById('liveStatus');
+  const toggle = document.getElementById('liveToggle');
+  try {
+    const r = await fetch(API_BASE + '/api/v1/demo/status', { signal: AbortSignal.timeout(3000) });
+    if (r.ok) {
+      apiAvailable = true;
+      status.textContent = 'API connected';
+      status.style.background = 'var(--teal-dim)';
+      status.style.color = 'var(--teal)';
+      toggle.checked = true;
+    }
+  } catch {
+    apiAvailable = false;
+    status.textContent = 'simulation only';
+    status.style.background = 'var(--card)';
+    status.style.color = 'var(--muted)';
+    toggle.checked = false;
+    toggle.disabled = true;
+  }
+}
+checkAPI();
 
 function addBlip(type) {
   const ring = document.getElementById('scanRing'); if (!ring) return;
@@ -731,44 +767,175 @@ function addAlert(threat, idx) {
   feed.prepend(item);
   alertTotal++;
   document.getElementById('alertCount').textContent = alertTotal;
-  if (threat.action === 'blocked') { blocked++; addBlip(threat.sev==='critical'||threat.sev==='high'?'threat':'blocked'); setTimeout(()=>addBlip('blocked'),400); }
-  else { investigating++; addBlip('warn'); }
+  if (threat.action === 'blocked' || threat.action === 'quarantined') {
+    blocked++; addBlip(threat.sev==='critical'||threat.sev==='high'?'threat':'blocked'); setTimeout(()=>addBlip('blocked'),400);
+  } else if (threat.action === 'clear') {
+    addBlip('blocked');
+  } else {
+    investigating++; addBlip('warn');
+  }
   if (threat.sev === 'critical') critical++;
   document.getElementById('blockedCount').textContent = blocked;
   document.getElementById('investCount').textContent = investigating;
   document.getElementById('critCount').textContent = critical;
 }
 
-function runDemo() {
-  if (demoRunning) return;
-  demoRunning = true;
-  const btn = document.getElementById('startBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Simulation running…';
+// Open modal — works for both simulated (threats array) and live (liveAlerts array) data
+function openModal(idx) {
+  const toggle = document.getElementById('liveToggle');
+  const isLive = toggle && toggle.checked && liveAlerts.length > 0;
+
+  if (isLive && liveAlerts[idx]) {
+    openLiveModal(liveAlerts[idx]);
+    return;
+  }
+
+  // Fall back to simulated threat data
+  const t = threats[idx]; if (!t || !t.detail) return;
+  openSimulatedModal(t);
+}
+
+function openLiveModal(alert) {
+  const overlay = document.getElementById('modalOverlay');
+  const modal = document.getElementById('modalContent');
+  const d = alert.detail || {};
+
+  const confClass = (d.confidence||0) > 90 ? 'high' : (d.confidence||0) > 70 ? 'med' : 'low';
+
+  let extraFields = '';
+  if (d.ports && d.ports.length) extraFields += `<div class="modal-field"><div class="modal-field-label">Open Ports</div><div class="modal-field-value mono">${d.ports.join(', ')}</div></div>`;
+  if (d.vulns && d.vulns.length) extraFields += `<div class="modal-field"><div class="modal-field-label">CVEs Found</div><div class="modal-field-value mono">${d.vulns.slice(0,5).join(', ')}</div></div>`;
+  if (d.hostnames && d.hostnames.length) extraFields += `<div class="modal-field"><div class="modal-field-label">Hostnames</div><div class="modal-field-value mono">${d.hostnames.join(', ')}</div></div>`;
+
+  modal.innerHTML = `
+    <div class="modal-top">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+          <span class="modal-sev-badge ${alert.sev}">${alert.sev}</span>
+          <span style="font-size:10px;padding:2px 8px;border-radius:4px;background:var(--teal-dim);color:var(--teal);font-weight:600">LIVE DATA</span>
+        </div>
+        <div class="modal-title">${alert.title}</div>
+        <div class="modal-subtitle">${alert.meta}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <div class="modal-field"><div class="modal-field-label">Threat Type</div><div class="modal-field-value">${d.type||'Unknown'}</div></div>
+        <div class="modal-field"><div class="modal-field-label">AI Confidence</div><div class="modal-field-value">${d.confidence||0}%</div><div class="confidence-bar"><div class="confidence-fill ${confClass}" style="width:${d.confidence||0}%"></div></div></div>
+        <div class="modal-field"><div class="modal-field-label">Source</div><div class="modal-field-value mono">${d.source||'Unknown'}</div></div>
+        <div class="modal-field"><div class="modal-field-label">Target</div><div class="modal-field-value mono">${d.target||'Unknown'}</div></div>
+        ${extraFields}
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:var(--body);margin-bottom:4px">${d.summary||'No additional details.'}</p>
+      ${d.mitre && d.mitre !== 'N/A' ? `<div class="modal-mitre"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>${d.mitre}</div>` : ''}
+    </div>`;
+
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.modal-close').focus();
+}
+
+function resetDemoUI() {
   blocked=0; investigating=0; critical=0; alertTotal=0;
   document.getElementById('blockedCount').textContent='0';
   document.getElementById('investCount').textContent='0';
   document.getElementById('critCount').textContent='0';
   document.getElementById('alertCount').textContent='0';
   document.getElementById('alertFeed').innerHTML='';
+  liveAlerts = [];
+}
+
+function startScanAnimation() {
   const badge=document.getElementById('simBadge');
   badge.textContent='Scanning'; badge.classList.add('scanning');
   const scanPct=document.getElementById('scanPercent'), scanLbl=document.getElementById('scanLabel');
   let pct=0;
-  const scanInterval=setInterval(()=>{pct+=Math.random()*4+1;if(pct>100)pct=100;scanPct.textContent=Math.round(pct)+'%';scanLbl.textContent=pct<100?'Scanning network':'Scan complete';if(pct>=100)clearInterval(scanInterval)},300);
+  const intv = setInterval(()=>{pct+=Math.random()*4+1;if(pct>100)pct=100;scanPct.textContent=Math.round(pct)+'%';scanLbl.textContent=pct<100?'Scanning network':'Scan complete';if(pct>=100){clearInterval(intv)}},300);
+  return intv;
+}
+
+function finishDemo() {
+  const btn = document.getElementById('startBtn');
+  const badge = document.getElementById('simBadge');
+  badge.textContent='Complete'; badge.classList.remove('scanning');
+  document.getElementById('scanPercent').textContent = '100%';
+  document.getElementById('scanLabel').textContent = 'Scan complete';
+  btn.disabled=false;
+  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Run again';
+  demoRunning=false;
+}
+
+// ── Live demo: calls the real backend API ──
+async function runLiveDemo() {
+  const btn = document.getElementById('startBtn');
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Scanning live…';
+
+  let scanInt = startScanAnimation();
+
+  try {
+    const r = await fetch(API_BASE + '/api/v1/demo/scan?ip_count=4&feed_limit=5');
+    const data = await r.json();
+
+    clearInterval(scanInt);
+
+    if (data.alerts && data.alerts.length) {
+      liveAlerts = data.alerts;
+      // Stream alerts in one by one with animation
+      data.alerts.forEach((alert, i) => {
+        setTimeout(() => {
+          addAlert(alert, i);
+          if (i === data.alerts.length - 1) {
+            setTimeout(finishDemo, 1000);
+          }
+        }, 800 + i * 1200);
+      });
+    } else {
+      // No alerts returned — show a clean result
+      document.getElementById('alertFeed').innerHTML = '<div style="padding:40px 18px;text-align:center;color:var(--teal);font-size:12px;font-weight:600">✓ All clear — no threats detected</div>';
+      finishDemo();
+    }
+  } catch (err) {
+    clearInterval(scanInt);
+    console.warn('Live API failed, falling back to simulation:', err);
+    document.getElementById('liveToggle').checked = false;
+    runSimulatedDemo();
+  }
+}
+
+// ── Simulated demo: uses hardcoded threat data ──
+function runSimulatedDemo() {
+  const btn = document.getElementById('startBtn');
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Simulation running…';
+
+  let scanInt = startScanAnimation();
+
   threats.forEach((threat,i)=>{
     setTimeout(()=>{
       addAlert(threat,i);
       if(i===threats.length-1){
-        setTimeout(()=>{
-          badge.textContent='Complete'; badge.classList.remove('scanning');
-          btn.disabled=false;
-          btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Run again';
-          demoRunning=false;
-        },1500);
+        clearInterval(scanInt);
+        setTimeout(finishDemo, 1500);
       }
     },1200+i*1800);
   });
+}
+
+// ── Main entry point ──
+function runDemo() {
+  if (demoRunning) return;
+  demoRunning = true;
+  const btn = document.getElementById('startBtn');
+  btn.disabled = true;
+  resetDemoUI();
+
+  const toggle = document.getElementById('liveToggle');
+  if (toggle && toggle.checked && apiAvailable) {
+    runLiveDemo();
+  } else {
+    runSimulatedDemo();
+  }
 }
 </script>
 </body>
