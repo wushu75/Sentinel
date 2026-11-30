@@ -9,16 +9,16 @@
 <meta name="author" content="Sentinel UK">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
-<link rel="canonical" href="https://sentineluk.ai/">
+<link rel="canonical" href="https://sentinelcyber.uk/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sentinel UK — AI Cyber Defence for Britain">
 <meta property="og:description" content="The UK's first unified AI platform that detects threats, blocks deepfakes, and secures the defence supply chain. See the live demo.">
-<meta property="og:url" content="https://sentineluk.ai/">
+<meta property="og:url" content="https://sentinelcyber.uk/">
 <meta property="og:site_name" content="Sentinel UK">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://sentineluk.ai/og-image.png">
+<meta property="og:image" content="https://sentinelcyber.uk/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sentinel UK — AI-powered cyber defence built for Britain">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sentinel UK — AI Cyber Defence for Britain">
 <meta name="twitter:description" content="Real-time AI threat detection, deepfake defence, automated compliance. Built for UK businesses, hosted on UK soil.">
-<meta name="twitter:image" content="https://sentineluk.ai/og-image.png">
+<meta name="twitter:image" content="https://sentinelcyber.uk/og-image.png">
 
 <!-- Structured Data: Organization -->
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Sentinel UK",
-  "url": "https://sentineluk.ai",
+  "url": "https://sentinelcyber.uk",
   "description": "AI-powered cyber defence platform built for UK businesses",
   "foundingDate": "2026",
   "address": {
@@ -154,17 +154,28 @@ html{scroll-behavior:smooth}
 body{background:var(--midnight);color:var(--body);font-family:var(--font);font-size:15px;line-height:1.6;padding:0;margin:0}
 .container{max-width:1100px;margin:0 auto;padding-inline:20px}
 .section{padding:80px 0}
+@media(max-width:500px){.section{padding:56px 0}.container{padding-inline:16px}}
 
 /* ── NAV ── */
 .topnav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,12,24,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .nav-logo-text{font-weight:700;font-size:16px;color:var(--heading)}
 .nav-logo-sub{font-size:8.5px;font-weight:600;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;display:block;line-height:1;margin-top:1px}
 .nav-links{display:flex;gap:6px;align-items:center}
 .nav-link{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:6px;transition:color .2s,background .2s}
 .nav-link:hover{color:var(--heading);background:var(--card)}
-.nav-cta{font-size:12px;font-weight:600;color:var(--midnight);background:var(--teal);padding:7px 18px;border-radius:7px;text-decoration:none;transition:opacity .2s;border:none;cursor:pointer;font-family:var(--font)}
+.nav-cta{font-size:12px;font-weight:600;color:var(--midnight);background:var(--teal);padding:7px 18px;border-radius:7px;text-decoration:none;transition:opacity .2s;border:none;cursor:pointer;font-family:var(--font);white-space:nowrap}
 .nav-cta:hover{opacity:.88}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--heading)}
+@media(max-width:640px){
+  .nav-links{position:fixed;top:0;right:0;bottom:0;width:260px;background:var(--deep);border-left:1px solid var(--border);flex-direction:column;align-items:stretch;padding:72px 20px 24px;gap:4px;transform:translateX(100%);transition:transform .3s ease;z-index:150}
+  .nav-links.open{transform:translateX(0)}
+  .nav-link{padding:12px 16px;font-size:15px;border-radius:8px}
+  .nav-cta{text-align:center;padding:12px 16px;border-radius:8px;margin-top:8px}
+  .nav-burger{display:block}
+  .nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:140}
+  .nav-overlay.open{display:block}
+}
 
 /* ── HERO ── */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:60px}
@@ -181,6 +192,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .hero-cta:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,228,184,.3)}
 .hero-cta svg{width:18px;height:18px}
 .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:56px;padding-top:32px;border-top:1px solid var(--border);flex-wrap:wrap}
+@media(max-width:500px){.hero-stats{gap:24px 32px}}
 .hero-stat-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--heading);display:block}
 .hero-stat-label{font-size:12px;color:var(--muted);margin-top:2px}
 
@@ -190,7 +202,8 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .demo-header h2{font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--heading);margin-bottom:10px;text-wrap:balance}
 .demo-header p{color:var(--body);max-width:520px;margin:0 auto;font-size:15px}
 .demo-shell{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.3)}
-.demo-toolbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--border)}
+.demo-toolbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+@media(max-width:500px){.demo-toolbar-left{min-width:0}}
 .demo-toolbar-left{display:flex;align-items:center;gap:10px}
 .demo-dots{display:flex;gap:6px}
 .demo-dot{width:10px;height:10px;border-radius:50%}
@@ -290,6 +303,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .confidence-fill.high{background:var(--red)}.confidence-fill.med{background:var(--amber)}.confidence-fill.low{background:var(--teal)}
 .modal-mitre{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--teal);background:var(--teal-dim);padding:4px 10px;border-radius:5px;margin-top:8px}
 .demo-bottom{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--card);font-size:11px;color:var(--muted);flex-wrap:wrap;gap:8px}
+@media(max-width:500px){.demo-bottom{padding:10px 14px}.demo-bottom-left{gap:10px}}
 .demo-bottom-left{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .demo-indicator{display:flex;align-items:center;gap:5px}
 .demo-indicator-dot{width:5px;height:5px;border-radius:50%}
@@ -305,6 +319,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .pitch-header p{color:var(--body);max-width:540px;margin:0 auto}
 .market-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:56px}
 @media(max-width:600px){.market-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.market-row{grid-template-columns:1fr}}
 .market-stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
 .market-stat-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--heading)}
 .market-stat-label{font-size:12px;color:var(--muted);margin-top:4px}
@@ -324,6 +339,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .pitch-ask h3{font-size:22px;font-weight:700;color:var(--heading);margin-bottom:8px}
 .pitch-ask-desc{color:var(--body);max-width:480px;margin:0 auto 24px;font-size:14px}
 .pitch-numbers{display:flex;justify-content:center;gap:48px;margin-bottom:28px;flex-wrap:wrap}
+@media(max-width:500px){.pitch-numbers{gap:24px 32px}}
 .pitch-num{text-align:center}
 .pitch-num-val{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--teal);display:block}
 .pitch-num-label{font-size:12px;color:var(--muted)}
@@ -368,11 +384,15 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
     <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M15 2L4 7.5V14C4 21.2 8.7 27.5 15 29C21.3 27.5 26 21.2 26 14V7.5L15 2Z" fill="var(--teal-dim)" stroke="var(--teal)" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 14.5L14.5 17L19 12" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span><span class="nav-logo-text">Sentinel UK</span><span class="nav-logo-sub">AI Cyber Defence</span></span>
   </a>
-  <div class="nav-links">
-    <a href="#demo" class="nav-link">Demo</a>
-    <a href="#defence" class="nav-link">Defence</a>
-    <a href="#pitch" class="nav-link">The Pitch</a>
-    <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20UK%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20UK%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta">Get in Touch</a>
+  <button class="nav-burger" onclick="toggleNav()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#demo" class="nav-link" onclick="closeNav()">Demo</a>
+    <a href="#defence" class="nav-link" onclick="closeNav()">Defence</a>
+    <a href="#pitch" class="nav-link" onclick="closeNav()">The Pitch</a>
+    <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20UK%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20UK%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta" onclick="closeNav()">Get in Touch</a>
   </div>
 </nav>
 </header>
@@ -583,9 +603,19 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 
 </main>
 
-<footer class="footer"><div class="container">Sentinel UK · AI Cyber Defence Platform · London, United Kingdom · <a href="mailto:tonymomoh@icloud.com">tonymomoh@icloud.com</a></div></footer>
+<footer class="footer"><div class="container">Sentinel UK · AI Cyber Defence Platform · London, United Kingdom · <a href="mailto:tonymomoh@icloud.com">tonymomoh@icloud.com</a><div style="margin-top:10px;font-size:11px;color:var(--muted)">Built with <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--red)" style="vertical-align:-1px;margin:0 2px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> from London by <a href="https://tonymomoh.co.uk/" target="_blank" rel="noopener" style="color:var(--teal)">tonymomoh.co.uk</a></div></div></footer>
 
 <script>
+/* ── Mobile nav ── */
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('navOverlay').classList.toggle('open');
+}
+function closeNav(){
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navOverlay').classList.remove('open');
+}
+
 /* ── Particles ── */
 (function(){
   const c = document.getElementById('particleCanvas');
