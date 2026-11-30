@@ -202,8 +202,8 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .demo-content{display:grid;grid-template-columns:1fr 360px;min-height:520px}
 @media(max-width:768px){.demo-content{grid-template-columns:1fr}}
 .demo-main{padding:20px;display:flex;flex-direction:column;gap:16px}
-.demo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:500px){.demo-stats{grid-template-columns:1fr}}
+.demo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.demo-stats{grid-template-columns:repeat(2,1fr)}}
 .demo-stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
 .demo-stat-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .demo-stat-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--heading);line-height:1}
@@ -415,7 +415,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
   <div class="container">
     <div class="demo-header">
       <h2>Live threat detection</h2>
-      <p>Watch Sentinel UK identify, classify, and neutralise AI-powered attacks in real time. Click any alert for the full analysis.</p>
+      <p>Watch Sentinel UK identify, classify, and neutralise AI-powered attacks across commercial and defence networks in real time. Click any alert for the full analysis.</p>
     </div>
     <div class="demo-shell">
       <div class="demo-toolbar">
@@ -423,7 +423,10 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
           <div class="demo-dots" aria-hidden="true"><span class="demo-dot r"></span><span class="demo-dot y"></span><span class="demo-dot g"></span></div>
           <span class="demo-toolbar-title">Sentinel UK — Threat Monitor</span>
         </div>
-        <div class="demo-status"><span class="demo-status-dot" aria-hidden="true"></span><span>AI Shield Active</span></div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="demo-status"><span class="demo-status-dot" aria-hidden="true"></span><span>AI Shield Active</span></div>
+          <span style="font-size:9px;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,184,61,.2);letter-spacing:.04em">DEFENCE MODE</span>
+        </div>
       </div>
       <div class="demo-content">
         <div class="demo-main">
@@ -431,6 +434,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
             <div class="demo-stat"><div class="demo-stat-label">Threats blocked</div><div class="demo-stat-num teal" id="blockedCount">0</div><div class="demo-stat-sub">Today</div></div>
             <div class="demo-stat"><div class="demo-stat-label">Under investigation</div><div class="demo-stat-num amber" id="investCount">0</div><div class="demo-stat-sub">Active</div></div>
             <div class="demo-stat"><div class="demo-stat-label">Critical alerts</div><div class="demo-stat-num red" id="critCount">0</div><div class="demo-stat-sub">Needs attention</div></div>
+            <div class="demo-stat"><div class="demo-stat-label">Def Stan 05-138</div><div class="demo-stat-num" id="defStanStatus" style="color:var(--amber);font-size:18px">Scanning…</div><div class="demo-stat-sub">Supply chain compliance</div></div>
           </div>
           <div class="sim-area">
             <div class="sim-header"><span class="sim-title">Network Scan</span><span class="sim-badge" id="simBadge">Ready</span></div>
@@ -452,6 +456,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
         <div class="demo-bottom-left">
           <div class="demo-indicator"><span class="demo-indicator-dot green"></span><span>1,247 endpoints</span></div>
           <div class="demo-indicator"><span class="demo-indicator-dot green"></span><span>AI models loaded</span></div>
+          <div class="demo-indicator"><span class="demo-indicator-dot green"></span><span>MOD supply chain</span></div>
           <div class="demo-indicator"><span class="demo-indicator-dot amber"></span><span id="demoTime">—</span></div>
         </div>
         <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">v2.4.1-uk</span>
@@ -958,6 +963,8 @@ function resetDemoUI() {
   document.getElementById('critCount').textContent='0';
   document.getElementById('alertCount').textContent='0';
   document.getElementById('alertFeed').innerHTML='';
+  document.getElementById('defStanStatus').textContent='Scanning…';
+  document.getElementById('defStanStatus').style.color='var(--amber)';
   liveAlerts = [];
 }
 
@@ -976,6 +983,11 @@ function finishDemo() {
   badge.textContent='Complete'; badge.classList.remove('scanning');
   document.getElementById('scanPercent').textContent = '100%';
   document.getElementById('scanLabel').textContent = 'Scan complete';
+  // Update Def Stan compliance status
+  const ds = document.getElementById('defStanStatus');
+  ds.textContent='39/42 ✓';
+  ds.style.color='var(--teal)';
+  ds.style.fontSize='18px';
   btn.disabled=false;
   btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Run again';
   demoRunning=false;
