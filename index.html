@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sentinel UK — AI Cyber Defence for Britain</title>
-<meta name="description" content="Britain's first AI-powered cyber defence platform. Real-time threat detection, deepfake defence, and automated compliance for UK SMEs. Built on UK soil. £14.7B problem. Zero UK-built solutions — until now.">
-<meta name="keywords" content="UK cybersecurity, AI cyber defence, threat detection, deepfake defence, Cyber Essentials, UK GDPR, NIS2, SME cybersecurity, British cybersecurity platform, NCSC, AI security, cyber attacks UK, ransomware protection UK, AI phishing detection">
+<meta name="description" content="Britain's first AI-powered cyber defence platform. Real-time threat detection, deepfake defence, and automated compliance for UK SMEs and defence supply chain. Def Stan 05-138 ready. Built on UK soil.">
+<meta name="keywords" content="UK cybersecurity, AI cyber defence, threat detection, deepfake defence, Cyber Essentials, UK GDPR, NIS2, SME cybersecurity, British cybersecurity platform, NCSC, AI security, cyber attacks UK, ransomware protection UK, AI phishing detection, defence supply chain security, Def Stan 05-138, MOD cybersecurity, DASA, NATO DIANA, defence SME compliance">
 <meta name="author" content="Sentinel UK">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
@@ -14,7 +14,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sentinel UK — AI Cyber Defence for Britain">
-<meta property="og:description" content="The UK's first unified AI platform that detects threats, blocks deepfakes, and keeps your business compliant. See the live demo.">
+<meta property="og:description" content="The UK's first unified AI platform that detects threats, blocks deepfakes, and secures the defence supply chain. See the live demo.">
 <meta property="og:url" content="https://sentineluk.ai/">
 <meta property="og:site_name" content="Sentinel UK">
 <meta property="og:locale" content="en_GB">
@@ -96,6 +96,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "All Sentinel UK data is hosted exclusively on UK soil — AWS London (eu-west-2) or Azure UK South. No foreign jurisdiction risk. Built for UK government procurement from day one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Sentinel UK protect the defence supply chain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sentinel UK includes a Defence Supply Chain Security module that helps MOD suppliers meet Def Stan 05-138 compliance. It scans networks, identifies gaps, and provides automated remediation — protecting the 10,000+ SMEs in the UK defence supply chain from state-sponsored cyber threats."
       }
     }
   ]
@@ -322,6 +330,31 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .pitch-ask-cta{font-family:var(--font);font-size:15px;font-weight:600;color:var(--midnight);background:var(--teal);padding:13px 32px;border-radius:9px;border:none;cursor:pointer;transition:opacity .2s;text-decoration:none;display:inline-block}
 .pitch-ask-cta:hover{opacity:.88}
 .footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;font-size:12px;color:var(--muted)}
+/* ── DEFENCE ── */
+#defence{background:var(--deep);border-top:1px solid var(--border)}
+.defence-header{text-align:center;margin-bottom:48px}
+.defence-header h2{font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--heading);margin-bottom:10px;text-wrap:balance}
+.defence-header p{color:var(--body);max-width:580px;margin:0 auto;font-size:15px}
+.defence-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--amber);background:var(--amber-dim);padding:5px 14px;border-radius:20px;margin-bottom:20px;border:1px solid rgba(255,184,61,.2)}
+.defence-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:48px}
+@media(max-width:600px){.defence-stats{grid-template-columns:repeat(2,1fr)}}
+.defence-stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
+.defence-stat-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--heading)}
+.defence-stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.defence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+@media(max-width:768px){.defence-grid{grid-template-columns:1fr}}
+.defence-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+.defence-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),var(--teal))}
+.defence-card h3{font-size:16px;font-weight:650;color:var(--heading);margin-bottom:8px}
+.defence-card p{font-size:13.5px;line-height:1.55}
+.defence-card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:var(--amber-dim);color:var(--amber)}
+.defence-funding{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.defence-funding{grid-template-columns:1fr}}
+.funding-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+.funding-card-title{font-size:14px;font-weight:650;color:var(--heading);margin-bottom:4px}
+.funding-card-amount{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.funding-card-desc{font-size:12px;color:var(--body);line-height:1.5}
+
 .footer a{color:var(--teal);text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
@@ -337,6 +370,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
   </a>
   <div class="nav-links">
     <a href="#demo" class="nav-link">Demo</a>
+    <a href="#defence" class="nav-link">Defence</a>
     <a href="#pitch" class="nav-link">The Pitch</a>
     <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20UK%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20UK%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta">Get in Touch</a>
   </div>
@@ -362,7 +396,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
       </svg>
     </div>
     <h1>AI-powered cyber defence <span class="accent">built for Britain</span></h1>
-    <p class="hero-sub">The UK's first unified AI platform that detects threats, blocks deepfakes, and keeps your business compliant — before attackers get through the door.</p>
+    <p class="hero-sub">The UK's first unified AI platform that detects threats, blocks deepfakes, secures the defence supply chain, and keeps your business compliant — before attackers get through the door.</p>
     <a href="#demo" class="hero-cta">
       See it in action
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -371,6 +405,7 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
       <div><span class="hero-stat-val">£14.7B</span><span class="hero-stat-label">annual cost of UK cyber attacks</span></div>
       <div><span class="hero-stat-val">1,371</span><span class="hero-stat-label">ICO incidents in one quarter</span></div>
       <div><span class="hero-stat-val">5.5M</span><span class="hero-stat-label">UK SMEs unprotected</span></div>
+      <div><span class="hero-stat-val">10K+</span><span class="hero-stat-label">Defence suppliers at risk</span></div>
     </div>
   </div>
 </section>
@@ -443,12 +478,71 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
   <div class="modal" id="modalContent" role="dialog" aria-modal="true" aria-label="Threat analysis detail"></div>
 </div>
 
+<!-- ══ DEFENCE SUPPLY CHAIN ══ -->
+<section id="defence" class="section" aria-label="Defence supply chain security">
+  <div class="container">
+    <div class="defence-header">
+      <div class="defence-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Defence &amp; National Security
+      </div>
+      <h2>Securing Britain's defence supply chain</h2>
+      <p>10,000+ SMEs feed the UK defence ecosystem. A single breach can compromise classified programmes, delay procurement, and threaten national security. Sentinel UK protects the entire chain.</p>
+    </div>
+    <div class="defence-stats">
+      <div class="defence-stat"><div class="defence-stat-val">10,000+</div><div class="defence-stat-label">SMEs in MOD supply chain</div></div>
+      <div class="defence-stat"><div class="defence-stat-val">£42B</div><div class="defence-stat-label">Annual UK defence budget</div></div>
+      <div class="defence-stat"><div class="defence-stat-val">74%</div><div class="defence-stat-label">Defence SMEs lack cyber basics</div></div>
+      <div class="defence-stat"><div class="defence-stat-val">3x</div><div class="defence-stat-label">More targeted than avg SME</div></div>
+    </div>
+    <div class="defence-grid">
+      <div class="defence-card">
+        <div class="defence-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Def Stan 05-138 Compliance</h3>
+        <p>Automated compliance checks against the MOD's cyber security standard for defence suppliers. Scan, assess, remediate — with audit-ready reports the MOD accepts.</p>
+      </div>
+      <div class="defence-card">
+        <div class="defence-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>State-Actor Threat Detection</h3>
+        <p>AI-powered detection tuned for nation-state TTPs. Identifies APT campaigns, supply chain infiltration, and espionage patterns targeting defence IP.</p>
+      </div>
+      <div class="defence-card">
+        <div class="defence-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Classified Data Protection</h3>
+        <p>Monitor and control the flow of OFFICIAL-SENSITIVE and above. DLP policies tuned for defence markings. Alert before a breach — not after.</p>
+      </div>
+    </div>
+    <div class="defence-funding">
+      <div class="funding-card">
+        <div class="funding-card-title">DASA — Defence &amp; Security Accelerator</div>
+        <div class="funding-card-amount">Up to £1M+</div>
+        <div class="funding-card-desc">MOD innovation funding for dual-use technology. Sentinel UK's AI-driven supply chain security is a direct fit for DASA's cyber theme.</div>
+      </div>
+      <div class="funding-card">
+        <div class="funding-card-title">NATO DIANA</div>
+        <div class="funding-card-amount">Grants + accelerator</div>
+        <div class="funding-card-desc">NATO's Defence Innovation Accelerator, headquartered in London. Funds dual-use deep tech with access to 90+ NATO test centres across the alliance.</div>
+      </div>
+      <div class="funding-card">
+        <div class="funding-card-title">Defence Innovation Loans</div>
+        <div class="funding-card-amount">Up to £1.6M</div>
+        <div class="funding-card-desc">Interest-free loans for SMEs developing defence technology. Sentinel UK qualifies as a cyber security innovation with direct MOD application.</div>
+      </div>
+      <div class="funding-card">
+        <div class="funding-card-title">Defence Cyber Protection Partnership</div>
+        <div class="funding-card-amount">MOD endorsed</div>
+        <div class="funding-card-desc">The MOD's programme to raise cyber standards across its supply chain. Sentinel UK could be the platform that delivers it at scale.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ PITCH ══ -->
 <section id="pitch" class="section" aria-label="Investment opportunity">
   <div class="container">
     <div class="pitch-header">
       <h2>The opportunity</h2>
-      <p>Britain needs its own AI cyber defence. No one is building it for the businesses that need it most.</p>
+      <p>Britain needs its own AI cyber defence — for its businesses and its defence supply chain. No one is building it. Until now.</p>
     </div>
     <div class="market-row">
       <div class="market-stat"><div class="market-stat-val">£210M+</div><div class="market-stat-label">UK govt cyber investment</div></div>
@@ -461,9 +555,10 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
       <div class="pitch-card"><div class="pitch-card-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Compliance Copilot</h3><p>Automated Cyber Essentials, UK GDPR, NIS2, and NCSC CAF compliance. Audit-ready reports generated in plain English.</p></div>
       <div class="pitch-card"><div class="pitch-card-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Incident Autopilot</h3><p>When an attack lands, Sentinel isolates systems, alerts responders, begins remediation, and generates an ICO-ready incident report.</p></div>
     </div>
-    <div class="pitch-grid" style="grid-template-columns:1fr 1fr;margin-bottom:56px">
+    <div class="pitch-grid">
       <div class="pitch-card"><div class="pitch-card-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>Deepfake Defence</h3><p>AI-powered verification of emails, voice calls, and video. Flags synthetic content before it reaches your team.</p></div>
       <div class="pitch-card"><div class="pitch-card-icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>UK Data Sovereignty</h3><p>All data stays on UK soil. AWS London or Azure UK South. No foreign jurisdiction risk. Built for government procurement from day one.</p></div>
+      <div class="pitch-card"><div class="pitch-card-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1"/></svg></div><h3>Defence Supply Chain</h3><p>Def Stan 05-138 compliance, state-actor threat detection, and classified data protection for the 10,000+ SMEs in Britain's defence ecosystem.</p></div>
     </div>
     <div class="pitch-ask" id="pitch-ask">
       <div class="pitch-ask-content">
@@ -639,6 +734,24 @@ const threats = [
         {dot:'red',text:'Auto-renewal failed — DNS-01 validation timeout',time:'14:00:05'},
         {dot:'blue',text:'Root cause: DNS provider rate limit during validation',time:'14:00:10'},
         {dot:'amber',text:'DevOps team alerted with manual renewal instructions',time:'14:01:00'}
+      ]}},
+  { sev:'critical', title:'APT espionage — defence supplier targeted', meta:'MOD Tier 2 supplier · state-actor indicators', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'State-Actor Espionage', source:'External · 77.91.x.x (CN) — APT41 indicators', target:'engineering-files.supplier.co.uk', confidence:96, mitre:'T1560.001 — Archive via Utility',
+      summary:'A sophisticated intrusion targeting a Tier 2 MOD supplier was detected. The attacker used a compromised VPN credential to access the engineering file server containing OFFICIAL-SENSITIVE technical drawings for a defence programme. Data was being staged for exfiltration via encrypted archives. Attack pattern matches APT41 (Chinese state-sponsored).',
+      timeline:[
+        {dot:'red',text:'Anomalous VPN login from known APT41-associated infrastructure',time:'03:12:44'},
+        {dot:'red',text:'Access to OFFICIAL-SENSITIVE engineering drawings detected',time:'03:13:02'},
+        {dot:'blue',text:'Data staging identified — 847MB compressed into encrypted archive',time:'03:14:18'},
+        {dot:'teal',text:'Session terminated · VPN credentials revoked · NCSC notified · MOD DCPP alerted',time:'03:14:22'}
+      ]}},
+  { sev:'high', title:'Def Stan 05-138 compliance gap detected', meta:'3 controls failing · annual review due', action:'critical-a', actionLabel:'Action needed',
+    detail:{ type:'Defence Compliance', source:'Internal · automated compliance scan', target:'Defence supply chain qualification', confidence:100, mitre:'N/A — Compliance Framework',
+      summary:'Automated Def Stan 05-138 compliance scan identified 3 failing controls: unencrypted backup storage (C.5.3), outdated access control policy (C.4.1), and missing incident response plan review (C.7.2). MOD annual re-qualification is due in 28 days. Remediation steps have been generated.',
+      timeline:[
+        {dot:'amber',text:'Scheduled Def Stan 05-138 compliance scan initiated',time:'06:00:00'},
+        {dot:'red',text:'3 of 42 controls failing — C.5.3, C.4.1, C.7.2',time:'06:04:33'},
+        {dot:'blue',text:'Remediation playbook generated for each failing control',time:'06:04:35'},
+        {dot:'amber',text:'Defence compliance officer notified · 28 days to MOD re-qualification',time:'06:05:00'}
       ]}}
 ];
 
