@@ -250,6 +250,37 @@ body.nav-open{overflow:hidden}
 .scan-blip.threat{background:var(--red)}.scan-blip.threat::after{border-color:var(--red)}
 .scan-blip.blocked{background:var(--teal)}.scan-blip.blocked::after{border-color:var(--teal)}
 .scan-blip.warn{background:var(--amber)}.scan-blip.warn::after{border-color:var(--amber)}
+/* ── NIST DOMAIN GRID (inside demo) ── */
+.nist-grid-wrap{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
+.nist-grid-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nist-grid-title{font-size:12px;font-weight:600;color:var(--heading);display:flex;align-items:center;gap:6px}
+.nist-grid-title svg{color:var(--teal)}
+.nist-grid-subtitle{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.nist-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+@media(max-width:900px){.nist-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:500px){.nist-grid{grid-template-columns:repeat(3,1fr)}}
+.nist-tile{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 6px;text-align:center;position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s;cursor:default}
+.nist-tile.scanning{border-color:var(--teal);box-shadow:0 0 12px rgba(0,217,167,.15)}
+.nist-tile.scanned-pass{border-color:var(--teal);box-shadow:0 0 8px rgba(0,217,167,.1)}
+.nist-tile.scanned-warn{border-color:var(--amber);box-shadow:0 0 8px rgba(255,184,61,.1)}
+.nist-tile.scanned-fail{border-color:var(--red);box-shadow:0 0 8px rgba(255,69,58,.1)}
+.nist-tile-id{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.nist-tile-name{font-size:8px;color:var(--muted);line-height:1.2;margin-bottom:4px;min-height:20px;display:flex;align-items:center;justify-content:center}
+.nist-tile-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:3px}
+.nist-tile-bar-fill{height:100%;width:0%;border-radius:2px;transition:width .6s ease,background .3s}
+.nist-tile-bar-fill.pass{background:var(--teal)}
+.nist-tile-bar-fill.warn{background:var(--amber)}
+.nist-tile-bar-fill.fail{background:var(--red)}
+.nist-tile-ctrl{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.nist-tile-ctrl span{font-weight:600}
+.nist-tile-status{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;opacity:0;transition:opacity .3s}
+.nist-tile-status.show{opacity:1}
+.nist-tile-status.pass{background:var(--teal)}.nist-tile-status.warn{background:var(--amber)}.nist-tile-status.fail{background:var(--red)}
+.nist-summary{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;opacity:0;transition:opacity .4s}
+.nist-summary.show{opacity:1}
+.nist-summary-item{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600}
+.nist-summary-dot{width:8px;height:8px;border-radius:50%}
+.nist-summary-dot.pass{background:var(--teal)}.nist-summary-dot.warn{background:var(--amber)}.nist-summary-dot.fail{background:var(--red)}
 .demo-feed{border-left:1px solid var(--border);display:flex;flex-direction:column}
 @media(max-width:768px){.demo-feed{border-left:none;border-top:1px solid var(--border)}}
 .demo-feed-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
@@ -320,6 +351,70 @@ body.nav-open{overflow:hidden}
 .start-demo-btn{display:flex;align-items:center;gap:8px;font-family:var(--font);font-size:14px;font-weight:600;color:var(--midnight);background:var(--teal);padding:12px 28px;border-radius:8px;border:none;cursor:pointer;margin:28px auto 0;transition:transform .2s,box-shadow .2s;box-shadow:0 0 30px rgba(0,228,184,.15)}
 .start-demo-btn:hover{transform:translateY(-1px);box-shadow:0 0 50px rgba(0,228,184,.25)}
 .start-demo-btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+
+/* ── CMMC ENGINE ── */
+#cmmc{border-top:1px solid var(--border);background:var(--midnight)}
+.cmmc-header{text-align:center;margin-bottom:48px}
+.cmmc-header h2{font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--heading);margin-bottom:10px;text-wrap:balance}
+.cmmc-header p{color:var(--body);max-width:560px;margin:0 auto;font-size:15px}
+.cmmc-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--star);background:var(--star-dim);padding:5px 14px;border-radius:20px;margin-bottom:20px;border:1px solid rgba(255,215,0,.25);letter-spacing:.04em;text-transform:uppercase}
+.cmmc-shell{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.3)}
+.cmmc-toolbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.cmmc-toolbar-left{display:flex;align-items:center;gap:10px}
+.cmmc-toolbar-title{font-size:12px;color:var(--muted);font-weight:500;margin-left:8px}
+.cmmc-body{padding:24px;display:flex;flex-direction:column;gap:20px}
+.cmmc-top-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.cmmc-top-stats{grid-template-columns:repeat(2,1fr)}}
+.cmmc-tstat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.cmmc-tstat-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--heading);line-height:1}
+.cmmc-tstat-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.cmmc-domains{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.cmmc-domains{grid-template-columns:1fr}}
+.cmmc-domain{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:background .15s,border-color .15s}
+.cmmc-domain:hover{background:var(--card-hover);border-color:var(--border-light)}
+.cmmc-domain-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cmmc-domain-name{font-size:13px;font-weight:600;color:var(--heading)}
+.cmmc-domain-score{font-family:var(--mono);font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.cmmc-domain-score.pass{background:var(--teal-dim);color:var(--teal)}
+.cmmc-domain-score.partial{background:var(--amber-dim);color:var(--amber)}
+.cmmc-domain-score.fail{background:var(--red-dim);color:var(--red)}
+.cmmc-domain-bar{height:6px;border-radius:3px;background:var(--border);overflow:hidden}
+.cmmc-domain-fill{height:100%;border-radius:3px;transition:width 1.5s ease-out}
+.cmmc-domain-fill.pass{background:var(--teal)}
+.cmmc-domain-fill.partial{background:var(--amber)}
+.cmmc-domain-fill.fail{background:var(--red)}
+.cmmc-domain-controls{font-size:10px;color:var(--muted);margin-top:6px}
+.cmmc-detail{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none}
+.cmmc-detail.open{display:block}
+.cmmc-detail-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cmmc-detail-title{font-size:14px;font-weight:650;color:var(--heading)}
+.cmmc-detail-close{background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;padding:4px 8px;font-size:11px;font-weight:600;transition:background .15s}
+.cmmc-detail-close:hover{background:var(--card-hover);color:var(--heading)}
+.cmmc-control{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:12px;animation:alertSlideIn .3s ease-out}
+.cmmc-control:last-child{border-bottom:none}
+.cmmc-ctrl-status{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cmmc-ctrl-status.pass{background:var(--teal);box-shadow:0 0 6px var(--teal-dim)}
+.cmmc-ctrl-status.fail{background:var(--red);box-shadow:0 0 6px var(--red-dim)}
+.cmmc-ctrl-status.warn{background:var(--amber);box-shadow:0 0 6px var(--amber-dim)}
+.cmmc-ctrl-id{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:48px}
+.cmmc-ctrl-name{flex:1;color:var(--heading);font-weight:500}
+.cmmc-ctrl-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.cmmc-ctrl-badge.pass{background:var(--teal-dim);color:var(--teal)}
+.cmmc-ctrl-badge.fail{background:var(--red-dim);color:var(--red)}
+.cmmc-ctrl-badge.warn{background:var(--amber-dim);color:var(--amber)}
+.cmmc-poam{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;display:none}
+.cmmc-poam.open{display:block}
+.cmmc-poam-title{font-size:13px;font-weight:650;color:var(--heading);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cmmc-poam-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px}
+.cmmc-poam-item:last-child{border-bottom:none}
+.cmmc-poam-priority{font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;flex-shrink:0;align-self:flex-start;margin-top:2px}
+.cmmc-poam-priority.high{background:var(--red-dim);color:var(--red)}
+.cmmc-poam-priority.med{background:var(--amber-dim);color:var(--amber)}
+.cmmc-poam-body{flex:1}
+.cmmc-poam-ctrl{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.cmmc-poam-desc{color:var(--heading);font-weight:500;margin-top:2px}
+.cmmc-poam-fix{color:var(--body);margin-top:2px;font-size:11px}
+.cmmc-bottom{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--card);font-size:11px;color:var(--muted);flex-wrap:wrap;gap:8px}
 
 /* ── DEFENSE ── */
 #defense{background:var(--deep);border-top:1px solid var(--border)}
@@ -401,6 +496,7 @@ body.nav-open{overflow:hidden}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <a href="#demo" class="nav-link" onclick="closeNav()">Demo</a>
+    <a href="#cmmc" class="nav-link" onclick="closeNav()">CMMC</a>
     <a href="#defense" class="nav-link" onclick="closeNav()">Defense</a>
     <a href="#pitch" class="nav-link" onclick="closeNav()">The Pitch</a>
     <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20US%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20US%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta" onclick="closeNav()">Get in Touch</a>
@@ -480,6 +576,23 @@ body.nav-open{overflow:hidden}
               </div>
             </div>
           </div>
+          <!-- NIST 800-171 Domain Grid -->
+          <div class="nist-grid-wrap" id="nistGridWrap">
+            <div class="nist-grid-header">
+              <div class="nist-grid-title">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                NIST 800-171 · 14 Domains · 110 Controls
+              </div>
+              <div class="nist-grid-subtitle" id="nistScanStatus">Awaiting scan</div>
+            </div>
+            <div class="nist-grid" id="nistGrid"></div>
+            <div class="nist-summary" id="nistSummary">
+              <div class="nist-summary-item"><span class="nist-summary-dot pass"></span><span id="nistPassCount">0</span> <span style="color:var(--muted)">Passed</span></div>
+              <div class="nist-summary-item"><span class="nist-summary-dot warn"></span><span id="nistWarnCount">0</span> <span style="color:var(--muted)">Review</span></div>
+              <div class="nist-summary-item"><span class="nist-summary-dot fail"></span><span id="nistFailCount">0</span> <span style="color:var(--muted)">Failed</span></div>
+              <div class="nist-summary-item" style="font-family:var(--mono);color:var(--teal);font-size:12px;font-weight:700" id="nistScoreLabel">—</div>
+            </div>
+          </div>
         </div>
         <div class="demo-feed">
           <div class="demo-feed-header"><span class="demo-feed-title">Alert Feed</span><span class="demo-feed-count" id="alertCount">0</span></div>
@@ -511,6 +624,59 @@ body.nav-open{overflow:hidden}
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
   <div class="modal" id="modalContent" role="dialog" aria-modal="true" aria-label="Threat analysis detail"></div>
 </div>
+
+<!-- ══ CMMC COMPLIANCE ENGINE ══ -->
+<section id="cmmc" class="section" aria-label="CMMC compliance engine">
+  <div class="container">
+    <div class="cmmc-header">
+      <div class="cmmc-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Superintelligent Compliance
+      </div>
+      <h2>CMMC compliance engine</h2>
+      <p>Automated scanning of all 110 NIST 800-171 controls. Real-time gap analysis. AI-generated remediation. Audit-ready POA&Ms in minutes, not months.</p>
+    </div>
+    <div class="cmmc-shell">
+      <div class="cmmc-toolbar">
+        <div class="cmmc-toolbar-left">
+          <div class="demo-dots" aria-hidden="true"><span class="demo-dot r"></span><span class="demo-dot y"></span><span class="demo-dot g"></span></div>
+          <span class="cmmc-toolbar-title">Sentinel US — CMMC Level 2 Compliance Scanner</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="demo-status"><span class="demo-status-dot" aria-hidden="true"></span><span>SI Engine Ready</span></div>
+        </div>
+      </div>
+      <div class="cmmc-body">
+        <div class="cmmc-top-stats">
+          <div class="cmmc-tstat"><div class="cmmc-tstat-val" id="cmmcPassed">—</div><div class="cmmc-tstat-label">Controls Passed</div></div>
+          <div class="cmmc-tstat"><div class="cmmc-tstat-val" id="cmmcFailed" style="color:var(--red)">—</div><div class="cmmc-tstat-label">Controls Failed</div></div>
+          <div class="cmmc-tstat"><div class="cmmc-tstat-val" id="cmmcWarning" style="color:var(--amber)">—</div><div class="cmmc-tstat-label">Needs Review</div></div>
+          <div class="cmmc-tstat"><div class="cmmc-tstat-val" id="cmmcScore">—</div><div class="cmmc-tstat-label">Overall Score</div></div>
+        </div>
+        <div class="cmmc-domains" id="cmmcDomains">
+          <div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);font-size:13px">Press <strong>Run CMMC Scan</strong> below to begin automated compliance assessment</div>
+        </div>
+        <div class="cmmc-detail" id="cmmcDetail"></div>
+        <div class="cmmc-poam" id="cmmcPoam"></div>
+      </div>
+      <div class="cmmc-bottom">
+        <div class="demo-bottom-left">
+          <div class="demo-indicator"><span class="demo-indicator-dot green"></span><span>NIST 800-171 Rev 2</span></div>
+          <div class="demo-indicator"><span class="demo-indicator-dot green"></span><span>CMMC Level 2</span></div>
+          <div class="demo-indicator"><span class="demo-indicator-dot green"></span><span>110 controls</span></div>
+          <div class="demo-indicator"><span class="demo-indicator-dot amber"></span><span>14 domains</span></div>
+        </div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">OSCAL v1.1.2</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px">
+      <button class="start-demo-btn" id="cmmcBtn" onclick="runCmmcScan()" style="margin:0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Run CMMC scan
+      </button>
+    </div>
+  </div>
+</section>
 
 <!-- ══ DEFENSE SUPPLY CHAIN ══ -->
 <section id="defense" class="section" aria-label="Defense supply chain security">
@@ -837,6 +1003,112 @@ document.getElementById('modalOverlay').addEventListener('click', function(e) {
 });
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
 
+/* ── NIST Domain Grid (inside demo) ── */
+const nistDomainData = [
+  {id:'AC', name:'Access Control', total:22, pass:18, warn:3, fail:1},
+  {id:'AT', name:'Awareness & Training', total:3, pass:2, warn:1, fail:0},
+  {id:'AU', name:'Audit & Accountability', total:9, pass:8, warn:1, fail:0},
+  {id:'CM', name:'Config Mgmt', total:9, pass:7, warn:1, fail:1},
+  {id:'IA', name:'Identification & Auth', total:11, pass:11, warn:0, fail:0},
+  {id:'IR', name:'Incident Response', total:3, pass:1, warn:1, fail:1},
+  {id:'MA', name:'Maintenance', total:6, pass:6, warn:0, fail:0},
+  {id:'MP', name:'Media Protection', total:9, pass:6, warn:1, fail:2},
+  {id:'PE', name:'Physical Protection', total:6, pass:5, warn:1, fail:0},
+  {id:'PS', name:'Personnel Security', total:2, pass:2, warn:0, fail:0},
+  {id:'RA', name:'Risk Assessment', total:3, pass:2, warn:1, fail:0},
+  {id:'CA', name:'Security Assessment', total:4, pass:3, warn:1, fail:0},
+  {id:'SC', name:'System & Comms', total:16, pass:16, warn:0, fail:0},
+  {id:'SI', name:'System & Info Integrity', total:7, pass:7, warn:0, fail:0}
+];
+
+function buildNistGrid() {
+  const grid = document.getElementById('nistGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  nistDomainData.forEach((d, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'nist-tile';
+    tile.id = 'nist-tile-' + i;
+    tile.innerHTML = `
+      <div class="nist-tile-status" id="nist-status-${i}"></div>
+      <div class="nist-tile-id">${d.id}</div>
+      <div class="nist-tile-name">${d.name}</div>
+      <div class="nist-tile-bar"><div class="nist-tile-bar-fill" id="nist-bar-${i}"></div></div>
+      <div class="nist-tile-ctrl"><span id="nist-ctrl-${i}">0</span>/${d.total}</div>
+    `;
+    grid.appendChild(tile);
+  });
+}
+buildNistGrid();
+
+function animateNistScan() {
+  const statusEl = document.getElementById('nistScanStatus');
+  const summary = document.getElementById('nistSummary');
+  if (statusEl) statusEl.textContent = 'Scanning…';
+  if (summary) summary.classList.remove('show');
+
+  // Reset tiles
+  nistDomainData.forEach((d, i) => {
+    const tile = document.getElementById('nist-tile-' + i);
+    const bar = document.getElementById('nist-bar-' + i);
+    const ctrl = document.getElementById('nist-ctrl-' + i);
+    const status = document.getElementById('nist-status-' + i);
+    if (tile) tile.className = 'nist-tile';
+    if (bar) { bar.style.width = '0%'; bar.className = 'nist-tile-bar-fill'; }
+    if (ctrl) ctrl.textContent = '0';
+    if (status) { status.className = 'nist-tile-status'; }
+  });
+
+  let totalPass = 0, totalWarn = 0, totalFail = 0;
+
+  nistDomainData.forEach((d, i) => {
+    setTimeout(() => {
+      const tile = document.getElementById('nist-tile-' + i);
+      const bar = document.getElementById('nist-bar-' + i);
+      const ctrl = document.getElementById('nist-ctrl-' + i);
+      const status = document.getElementById('nist-status-' + i);
+      if (!tile) return;
+
+      tile.classList.add('scanning');
+      if (statusEl) statusEl.textContent = `Scanning ${d.id}: ${d.name}…`;
+
+      // Animate control count
+      let counted = 0;
+      const countInt = setInterval(() => {
+        counted++;
+        if (ctrl) ctrl.textContent = counted;
+        if (bar) bar.style.width = Math.round((counted / d.total) * 100) + '%';
+        if (counted >= d.total) {
+          clearInterval(countInt);
+          tile.classList.remove('scanning');
+
+          // Determine overall status
+          const overall = d.fail > 0 ? 'fail' : d.warn > 0 ? 'warn' : 'pass';
+          tile.classList.add('scanned-' + overall);
+          if (bar) bar.classList.add(overall);
+          if (status) { status.classList.add(overall, 'show'); }
+
+          totalPass += d.pass;
+          totalWarn += d.warn;
+          totalFail += d.fail;
+
+          // Update summary on last domain
+          if (i === nistDomainData.length - 1) {
+            setTimeout(() => {
+              if (statusEl) statusEl.textContent = '110 controls assessed';
+              document.getElementById('nistPassCount').textContent = totalPass;
+              document.getElementById('nistWarnCount').textContent = totalWarn;
+              document.getElementById('nistFailCount').textContent = totalFail;
+              document.getElementById('nistScoreLabel').textContent = totalPass + '/110 · ' + Math.round((totalPass/110)*100) + '%';
+              if (summary) summary.classList.add('show');
+            }, 300);
+          }
+        }
+      }, 60);
+    }, i * 600);
+  });
+}
+
 /* ── Demo engine ── */
 let demoRunning = false, blocked = 0, investigating = 0, critical = 0, alertTotal = 0;
 
@@ -901,6 +1173,9 @@ function runDemo() {
 
   btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Simulation running…';
 
+  // Start NIST domain grid scan alongside threat demo
+  animateNistScan();
+
   const badge=document.getElementById('simBadge');
   badge.textContent='Scanning'; badge.classList.add('scanning');
   const scanPct=document.getElementById('scanPercent'), scanLbl=document.getElementById('scanLabel');
@@ -927,6 +1202,325 @@ function runDemo() {
       }
     },1200+i*1800);
   });
+}
+
+/* ══ CMMC COMPLIANCE ENGINE ══ */
+const cmmcDomains = [
+  { id:'AC', name:'Access Control', controls:22, items:[
+    {id:'3.1.1',name:'Limit system access to authorized users',status:'pass'},
+    {id:'3.1.2',name:'Limit system access to authorized functions',status:'pass'},
+    {id:'3.1.3',name:'Control CUI flow per authorizations',status:'pass'},
+    {id:'3.1.4',name:'Separate duties to reduce risk',status:'warn'},
+    {id:'3.1.5',name:'Employ least privilege principle',status:'pass'},
+    {id:'3.1.6',name:'Use non-privileged accounts for non-security functions',status:'pass'},
+    {id:'3.1.7',name:'Prevent non-privileged users from executing privileged functions',status:'pass'},
+    {id:'3.1.8',name:'Limit unsuccessful logon attempts',status:'pass'},
+    {id:'3.1.9',name:'Provide privacy and security notices',status:'pass'},
+    {id:'3.1.10',name:'Use session lock with pattern-hiding displays',status:'warn'},
+    {id:'3.1.11',name:'Terminate sessions after defined conditions',status:'pass'},
+    {id:'3.1.12',name:'Monitor and control remote access sessions',status:'pass'},
+    {id:'3.1.13',name:'Employ cryptographic mechanisms for remote access',status:'pass'},
+    {id:'3.1.14',name:'Route remote access via managed access control points',status:'pass'},
+    {id:'3.1.15',name:'Authorize remote execution of privileged commands',status:'fail'},
+    {id:'3.1.16',name:'Authorize wireless access prior to connection',status:'pass'},
+    {id:'3.1.17',name:'Protect wireless access using authentication and encryption',status:'pass'},
+    {id:'3.1.18',name:'Control connection of mobile devices',status:'warn'},
+    {id:'3.1.19',name:'Encrypt CUI on mobile devices',status:'pass'},
+    {id:'3.1.20',name:'Verify and control connections to external systems',status:'pass'},
+    {id:'3.1.21',name:'Limit use of portable storage devices',status:'pass'},
+    {id:'3.1.22',name:'Control CUI posted on publicly accessible systems',status:'pass'}
+  ]},
+  { id:'AT', name:'Awareness & Training', controls:3, items:[
+    {id:'3.2.1',name:'Ensure managers and users are aware of security risks',status:'pass'},
+    {id:'3.2.2',name:'Ensure personnel are trained to carry out duties',status:'pass'},
+    {id:'3.2.3',name:'Provide security awareness training on recognizing threats',status:'warn'}
+  ]},
+  { id:'AU', name:'Audit & Accountability', controls:9, items:[
+    {id:'3.3.1',name:'Create and retain system audit logs',status:'pass'},
+    {id:'3.3.2',name:'Ensure actions can be traced to individual users',status:'pass'},
+    {id:'3.3.3',name:'Review and update audit events',status:'warn'},
+    {id:'3.3.4',name:'Alert on audit logging process failure',status:'pass'},
+    {id:'3.3.5',name:'Correlate audit review and reporting processes',status:'pass'},
+    {id:'3.3.6',name:'Provide audit record reduction and report generation',status:'pass'},
+    {id:'3.3.7',name:'Provide system capability to compare and synchronize time',status:'pass'},
+    {id:'3.3.8',name:'Protect audit information and tools from unauthorized access',status:'pass'},
+    {id:'3.3.9',name:'Limit management of audit logging to authorized individuals',status:'pass'}
+  ]},
+  { id:'CM', name:'Configuration Management', controls:9, items:[
+    {id:'3.4.1',name:'Establish and maintain baseline configurations',status:'pass'},
+    {id:'3.4.2',name:'Establish and enforce security configuration settings',status:'pass'},
+    {id:'3.4.3',name:'Track, review, approve changes to systems',status:'warn'},
+    {id:'3.4.4',name:'Analyze security impact of changes prior to implementation',status:'pass'},
+    {id:'3.4.5',name:'Define and enforce physical and logical access restrictions',status:'pass'},
+    {id:'3.4.6',name:'Employ least functionality principle',status:'pass'},
+    {id:'3.4.7',name:'Restrict, disable, or prevent nonessential programs',status:'fail'},
+    {id:'3.4.8',name:'Apply deny-by-exception policy for unauthorized software',status:'pass'},
+    {id:'3.4.9',name:'Control and monitor user-installed software',status:'pass'}
+  ]},
+  { id:'IA', name:'Identification & Authentication', controls:11, items:[
+    {id:'3.5.1',name:'Identify system users and processes acting on behalf of users',status:'pass'},
+    {id:'3.5.2',name:'Authenticate identities of users and processes',status:'pass'},
+    {id:'3.5.3',name:'Use multifactor authentication for local and network access',status:'pass'},
+    {id:'3.5.4',name:'Employ replay-resistant authentication mechanisms',status:'pass'},
+    {id:'3.5.5',name:'Prevent reuse of identifiers for a defined period',status:'pass'},
+    {id:'3.5.6',name:'Disable identifiers after a defined period of inactivity',status:'pass'},
+    {id:'3.5.7',name:'Enforce minimum password complexity',status:'pass'},
+    {id:'3.5.8',name:'Prohibit password reuse for a defined number of generations',status:'pass'},
+    {id:'3.5.9',name:'Allow temporary passwords for system logons with immediate change',status:'pass'},
+    {id:'3.5.10',name:'Store and transmit only cryptographically protected passwords',status:'pass'},
+    {id:'3.5.11',name:'Obscure feedback of authentication information',status:'pass'}
+  ]},
+  { id:'IR', name:'Incident Response', controls:3, items:[
+    {id:'3.6.1',name:'Establish incident handling capability',status:'pass'},
+    {id:'3.6.2',name:'Track, document, and report incidents',status:'fail'},
+    {id:'3.6.3',name:'Test incident response capability',status:'warn'}
+  ]},
+  { id:'MA', name:'Maintenance', controls:6, items:[
+    {id:'3.7.1',name:'Perform maintenance on organizational systems',status:'pass'},
+    {id:'3.7.2',name:'Provide controls on maintenance tools and media',status:'pass'},
+    {id:'3.7.3',name:'Ensure equipment removed for maintenance is sanitized',status:'pass'},
+    {id:'3.7.4',name:'Check media containing diagnostic programs for malicious code',status:'pass'},
+    {id:'3.7.5',name:'Require MFA for nonlocal maintenance sessions',status:'pass'},
+    {id:'3.7.6',name:'Supervise maintenance activities of personnel without authorization',status:'pass'}
+  ]},
+  { id:'MP', name:'Media Protection', controls:9, items:[
+    {id:'3.8.1',name:'Protect system media containing CUI — physical and digital',status:'fail'},
+    {id:'3.8.2',name:'Limit access to CUI on system media to authorized users',status:'pass'},
+    {id:'3.8.3',name:'Sanitize or destroy media before disposal or reuse',status:'pass'},
+    {id:'3.8.4',name:'Mark media with necessary CUI markings and distribution limits',status:'warn'},
+    {id:'3.8.5',name:'Control access to media containing CUI in controlled areas',status:'pass'},
+    {id:'3.8.6',name:'Implement cryptographic mechanisms to protect CUI on portable media',status:'pass'},
+    {id:'3.8.7',name:'Control use of removable media on system components',status:'pass'},
+    {id:'3.8.8',name:'Prohibit use of portable storage devices with no identifiable owner',status:'pass'},
+    {id:'3.8.9',name:'Protect confidentiality of backup CUI at storage locations',status:'fail'}
+  ]},
+  { id:'PE', name:'Physical Protection', controls:6, items:[
+    {id:'3.10.1',name:'Limit physical access to authorized individuals',status:'pass'},
+    {id:'3.10.2',name:'Protect and monitor physical facility and infrastructure',status:'pass'},
+    {id:'3.10.3',name:'Escort visitors and monitor visitor activity',status:'pass'},
+    {id:'3.10.4',name:'Maintain audit logs of physical access',status:'pass'},
+    {id:'3.10.5',name:'Control and manage physical access devices',status:'pass'},
+    {id:'3.10.6',name:'Enforce safeguarding measures for alternate work sites',status:'warn'}
+  ]},
+  { id:'PS', name:'Personnel Security', controls:2, items:[
+    {id:'3.9.1',name:'Screen individuals prior to authorizing access to CUI systems',status:'pass'},
+    {id:'3.9.2',name:'Ensure CUI is protected during personnel actions (transfers, terminations)',status:'pass'}
+  ]},
+  { id:'RA', name:'Risk Assessment', controls:3, items:[
+    {id:'3.11.1',name:'Periodically assess risk to operations and assets',status:'pass'},
+    {id:'3.11.2',name:'Scan for vulnerabilities periodically and when new vulns identified',status:'pass'},
+    {id:'3.11.3',name:'Remediate vulnerabilities in accordance with risk assessments',status:'warn'}
+  ]},
+  { id:'CA', name:'Security Assessment', controls:4, items:[
+    {id:'3.12.1',name:'Periodically assess security controls for effectiveness',status:'pass'},
+    {id:'3.12.2',name:'Develop and implement plans of action to correct deficiencies',status:'pass'},
+    {id:'3.12.3',name:'Monitor security controls on an ongoing basis',status:'pass'},
+    {id:'3.12.4',name:'Develop, document, and periodically update system security plans',status:'warn'}
+  ]},
+  { id:'SC', name:'System & Comms Protection', controls:16, items:[
+    {id:'3.13.1',name:'Monitor and protect communications at system boundaries',status:'pass'},
+    {id:'3.13.2',name:'Employ architectural designs to promote security',status:'pass'},
+    {id:'3.13.3',name:'Separate user functionality from system management',status:'pass'},
+    {id:'3.13.4',name:'Prevent unauthorized and unintended information transfer',status:'pass'},
+    {id:'3.13.5',name:'Implement subnetworks for publicly accessible system components',status:'pass'},
+    {id:'3.13.6',name:'Deny network traffic by default; allow by exception',status:'pass'},
+    {id:'3.13.7',name:'Prevent remote devices from establishing non-remote connections',status:'pass'},
+    {id:'3.13.8',name:'Implement cryptographic mechanisms to prevent unauthorized disclosure',status:'pass'},
+    {id:'3.13.9',name:'Terminate network connections at session end or after inactivity',status:'pass'},
+    {id:'3.13.10',name:'Establish and manage cryptographic keys',status:'pass'},
+    {id:'3.13.11',name:'Employ FIPS-validated cryptography',status:'pass'},
+    {id:'3.13.12',name:'Prohibit remote activation of collaborative computing devices',status:'pass'},
+    {id:'3.13.13',name:'Control and monitor the use of mobile code',status:'pass'},
+    {id:'3.13.14',name:'Control and monitor the use of VoIP technologies',status:'pass'},
+    {id:'3.13.15',name:'Protect authenticity of communications sessions',status:'pass'},
+    {id:'3.13.16',name:'Protect CUI confidentiality at rest',status:'pass'}
+  ]},
+  { id:'SI', name:'System & Info Integrity', controls:7, items:[
+    {id:'3.14.1',name:'Identify, report, and correct system flaws in timely manner',status:'pass'},
+    {id:'3.14.2',name:'Provide protection from malicious code at designated locations',status:'pass'},
+    {id:'3.14.3',name:'Monitor system security alerts and advisories',status:'pass'},
+    {id:'3.14.4',name:'Update malicious code protection mechanisms',status:'pass'},
+    {id:'3.14.5',name:'Perform periodic and real-time scans of the system',status:'pass'},
+    {id:'3.14.6',name:'Monitor systems including inbound/outbound communications',status:'pass'},
+    {id:'3.14.7',name:'Identify unauthorized use of organizational systems',status:'pass'}
+  ]}
+];
+
+let cmmcScanRunning = false;
+
+function runCmmcScan() {
+  if (cmmcScanRunning) return;
+  cmmcScanRunning = true;
+  const btn = document.getElementById('cmmcBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Scanning 110 controls…';
+
+  document.getElementById('cmmcPassed').textContent = '—';
+  document.getElementById('cmmcFailed').textContent = '—';
+  document.getElementById('cmmcWarning').textContent = '—';
+  document.getElementById('cmmcScore').textContent = '—';
+  document.getElementById('cmmcDomains').innerHTML = '';
+  document.getElementById('cmmcDetail').classList.remove('open');
+  document.getElementById('cmmcDetail').innerHTML = '';
+  document.getElementById('cmmcPoam').classList.remove('open');
+
+  let totalPass=0, totalFail=0, totalWarn=0, domainIdx=0;
+
+  function scanDomain() {
+    if (domainIdx >= cmmcDomains.length) {
+      finishCmmcScan(totalPass, totalFail, totalWarn);
+      return;
+    }
+    const domain = cmmcDomains[domainIdx];
+    let dPass=0, dFail=0, dWarn=0;
+    domain.items.forEach(c => {
+      if(c.status==='pass') { dPass++; totalPass++; }
+      else if(c.status==='fail') { dFail++; totalFail++; }
+      else { dWarn++; totalWarn++; }
+    });
+
+    const total = domain.items.length;
+    const pct = Math.round((dPass/total)*100);
+    const cls = dFail > 0 ? 'fail' : dWarn > 0 ? 'partial' : 'pass';
+    const scoreText = dFail > 0 ? `${dPass}/${total}` : dWarn > 0 ? `${dPass}/${total}` : `${total}/${total}`;
+
+    const el = document.createElement('div');
+    el.className = 'cmmc-domain';
+    el.style.animation = 'alertSlideIn .4s ease-out';
+    el.setAttribute('data-domain-idx', domainIdx);
+    el.onclick = function(){ showDomainDetail(parseInt(this.getAttribute('data-domain-idx'))); };
+    el.innerHTML = `
+      <div class="cmmc-domain-top">
+        <div class="cmmc-domain-name">${domain.id} — ${domain.name}</div>
+        <div class="cmmc-domain-score ${cls}">${scoreText}</div>
+      </div>
+      <div class="cmmc-domain-bar"><div class="cmmc-domain-fill ${cls}" style="width:0%"></div></div>
+      <div class="cmmc-domain-controls">${total} controls · ${dPass} passed${dFail?' · '+dFail+' failed':''}${dWarn?' · '+dWarn+' review':''}</div>`;
+    document.getElementById('cmmcDomains').appendChild(el);
+
+    setTimeout(() => {
+      el.querySelector('.cmmc-domain-fill').style.width = pct + '%';
+    }, 50);
+
+    document.getElementById('cmmcPassed').textContent = totalPass;
+    document.getElementById('cmmcPassed').style.color = 'var(--teal)';
+    document.getElementById('cmmcFailed').textContent = totalFail;
+    document.getElementById('cmmcWarning').textContent = totalWarn;
+
+    domainIdx++;
+    setTimeout(scanDomain, 280);
+  }
+
+  setTimeout(scanDomain, 400);
+}
+
+function finishCmmcScan(passed, failed, warn) {
+  const total = passed + failed + warn;
+  const pct = Math.round((passed/total)*100);
+  const scoreEl = document.getElementById('cmmcScore');
+  scoreEl.textContent = pct + '%';
+  scoreEl.style.color = pct >= 90 ? 'var(--teal)' : pct >= 70 ? 'var(--amber)' : 'var(--red)';
+
+  const btn = document.getElementById('cmmcBtn');
+  btn.disabled = false;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Scan again';
+  cmmcScanRunning = false;
+
+  // Show POA&M
+  if (failed > 0 || warn > 0) {
+    setTimeout(generatePoam, 600);
+  }
+}
+
+function showDomainDetail(idx) {
+  const domain = cmmcDomains[idx];
+  const detail = document.getElementById('cmmcDetail');
+  let controlsHTML = domain.items.map(c => {
+    const cls = c.status;
+    const label = c.status==='pass' ? 'PASS' : c.status==='fail' ? 'FAIL' : 'REVIEW';
+    return `<div class="cmmc-control">
+      <div class="cmmc-ctrl-status ${cls}"></div>
+      <div class="cmmc-ctrl-id">${c.id}</div>
+      <div class="cmmc-ctrl-name">${c.name}</div>
+      <div class="cmmc-ctrl-badge ${cls}">${label}</div>
+    </div>`;
+  }).join('');
+
+  detail.innerHTML = `
+    <div class="cmmc-detail-header">
+      <div class="cmmc-detail-title">${domain.id} — ${domain.name} (${domain.items.length} controls)</div>
+      <button class="cmmc-detail-close" onclick="document.getElementById('cmmcDetail').classList.remove('open')">Close ✕</button>
+    </div>
+    ${controlsHTML}`;
+  detail.classList.add('open');
+  detail.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function generatePoam() {
+  const poam = document.getElementById('cmmcPoam');
+  const failedControls = [];
+  const warnControls = [];
+
+  cmmcDomains.forEach(d => {
+    d.items.forEach(c => {
+      if (c.status==='fail') failedControls.push({...c, domain: d.name});
+      else if (c.status==='warn') warnControls.push({...c, domain: d.name});
+    });
+  });
+
+  const remediations = {
+    '3.1.15': 'Implement privileged access management (PAM) solution for remote command execution. Require MFA + approval workflow for all privileged remote sessions.',
+    '3.4.7': 'Deploy application whitelisting solution. Create baseline of approved software. Block execution of unauthorized programs via Group Policy or endpoint agent.',
+    '3.6.2': 'Deploy SIEM with automated incident tracking. Configure ticket creation on security events. Establish 72-hour reporting SLA to CISA per DFARS 252.204-7012.',
+    '3.8.1': 'Implement DLP solution with CUI content inspection. Deploy endpoint encryption. Create CUI handling procedures and mark all media containing CUI.',
+    '3.8.9': 'Encrypt all backup storage with AES-256. Migrate backups to encrypted cloud storage (AWS S3 SSE-KMS). Verify backup encryption monthly.',
+    '3.1.4': 'Review and update separation of duties matrix. Ensure no single individual can authorize and execute critical operations.',
+    '3.1.10': 'Configure 15-minute session lock on all workstations. Deploy pattern-hiding screensaver via Group Policy.',
+    '3.1.18': 'Implement MDM solution for all mobile devices. Require enrollment before network access. Enable remote wipe capability.',
+    '3.2.3': 'Schedule quarterly phishing simulations. Deploy security awareness platform with completion tracking.',
+    '3.3.3': 'Establish quarterly audit log review process. Assign responsibility and document review findings.',
+    '3.4.3': 'Implement formal change management process. Require documented approval for all system changes.',
+    '3.6.3': 'Schedule annual incident response tabletop exercise. Document results and update IR plan.',
+    '3.8.4': 'Create CUI marking guide. Train all personnel on marking requirements. Implement automated marking tools.',
+    '3.10.6': 'Develop telework security policy. Require VPN for all remote access. Issue company-managed devices for remote work.',
+    '3.11.3': 'Establish 30-day remediation SLA for critical vulnerabilities. Track remediation in vulnerability management platform.',
+    '3.12.4': 'Update System Security Plan (SSP). Schedule annual SSP review. Assign SSP ownership to ISSO.'
+  };
+
+  let itemsHTML = '';
+  failedControls.forEach(c => {
+    itemsHTML += `<div class="cmmc-poam-item">
+      <div class="cmmc-poam-priority high">CRITICAL</div>
+      <div class="cmmc-poam-body">
+        <div class="cmmc-poam-ctrl">${c.id} · ${c.domain}</div>
+        <div class="cmmc-poam-desc">${c.name}</div>
+        <div class="cmmc-poam-fix">↳ ${remediations[c.id] || 'Remediation plan required — contact compliance officer.'}</div>
+      </div>
+    </div>`;
+  });
+  warnControls.forEach(c => {
+    itemsHTML += `<div class="cmmc-poam-item">
+      <div class="cmmc-poam-priority med">MEDIUM</div>
+      <div class="cmmc-poam-body">
+        <div class="cmmc-poam-ctrl">${c.id} · ${c.domain}</div>
+        <div class="cmmc-poam-desc">${c.name}</div>
+        <div class="cmmc-poam-fix">↳ ${remediations[c.id] || 'Review and strengthen existing controls.'}</div>
+      </div>
+    </div>`;
+  });
+
+  poam.innerHTML = `
+    <div class="cmmc-poam-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      AI-Generated POA&M — ${failedControls.length + warnControls.length} items · ${failedControls.length} critical · ${warnControls.length} medium
+    </div>
+    ${itemsHTML}
+    <div style="margin-top:14px;padding:12px;background:var(--teal-dim);border-radius:8px;border:1px solid rgba(0,228,184,.2)">
+      <div style="font-size:11px;font-weight:600;color:var(--teal);margin-bottom:4px">✦ Superintelligent Remediation Available</div>
+      <div style="font-size:11px;color:var(--body)">Sentinel US can automatically deploy fixes for ${failedControls.length} critical findings. Estimated time to full CMMC Level 2 compliance: <strong style="color:var(--heading)">14 business days</strong>.</div>
+    </div>`;
+  poam.classList.add('open');
+  poam.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 </script>
 </body>
