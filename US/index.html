@@ -163,7 +163,8 @@ body{background:var(--midnight);color:var(--body);font-family:var(--font);font-s
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .nav-logo-text{font-weight:700;font-size:16px;color:var(--heading)}
 .nav-logo-sub{font-size:8.5px;font-weight:600;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;display:block;line-height:1;margin-top:1px}
-.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links{display:none;gap:6px;align-items:center}
+.nav-links--desktop{display:flex}
 .nav-link{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:6px;transition:color .2s,background .2s}
 .nav-link:hover{color:var(--heading);background:var(--card)}
 .nav-cta{font-size:12px;font-weight:600;color:var(--midnight);background:var(--teal);padding:7px 18px;border-radius:7px;text-decoration:none;transition:opacity .2s;border:none;cursor:pointer;font-family:var(--font);white-space:nowrap}
@@ -173,14 +174,15 @@ body.nav-open{overflow:hidden}
 .nav-close{display:none}
 .nav-overlay{display:none}
 @media(max-width:640px){
-  .nav-links{position:fixed;top:0;right:0;bottom:0;width:260px;background:var(--deep);border-left:1px solid var(--border);flex-direction:column;align-items:stretch;padding:72px 20px 24px;gap:4px;transform:translateX(100%);transition:transform .3s ease;z-index:9999}
-  .nav-links.open{transform:translateX(0)}
+  .nav-links--desktop{display:none!important}
+  .nav-links{display:flex;position:fixed;top:0;right:-260px;bottom:0;width:260px;background:var(--deep);border-left:1px solid var(--border);flex-direction:column;align-items:stretch;padding:72px 20px 24px;gap:4px;transition:right .3s ease;z-index:10001;visibility:hidden}
+  .nav-links.open{right:0;visibility:visible}
   .nav-link{padding:12px 16px;font-size:15px;border-radius:8px}
   .nav-cta{text-align:center;padding:12px 16px;border-radius:8px;margin-top:8px}
-  .nav-burger{display:block;position:relative}
-  .nav-close{display:none;position:absolute;top:20px;right:16px;background:none;border:none;cursor:pointer;color:var(--muted);padding:6px}
+  .nav-burger{display:block;position:relative;z-index:101}
+  .nav-close{display:none;position:absolute;top:20px;right:16px;background:none;border:none;cursor:pointer;color:var(--muted);padding:6px;z-index:10002}
   .nav-links.open .nav-close{display:block}
-  .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998}
+  .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:none}
   .nav-overlay.open{display:block}
 }
 
@@ -491,19 +493,26 @@ body.nav-open{overflow:hidden}
   <button class="nav-burger" onclick="toggleNav()" aria-label="Menu">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
-  <div class="nav-links" id="navLinks">
-    <button class="nav-close" onclick="closeNav()" aria-label="Close menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <a href="#demo" class="nav-link" onclick="closeNav()">Demo</a>
-    <a href="#cmmc" class="nav-link" onclick="closeNav()">CMMC</a>
-    <a href="#defense" class="nav-link" onclick="closeNav()">Defense</a>
-    <a href="#pitch" class="nav-link" onclick="closeNav()">The Pitch</a>
-    <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20US%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20US%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta" onclick="closeNav()">Get in Touch</a>
+  <div class="nav-links nav-links--desktop">
+    <a href="#demo" class="nav-link">Demo</a>
+    <a href="#cmmc" class="nav-link">CMMC</a>
+    <a href="#defense" class="nav-link">Defense</a>
+    <a href="#pitch" class="nav-link">The Pitch</a>
+    <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20US%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20US%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta">Get in Touch</a>
   </div>
-  <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
 </nav>
 </header>
+<div class="nav-links" id="navLinks">
+  <button class="nav-close" onclick="closeNav()" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#demo" class="nav-link" onclick="closeNav()">Demo</a>
+  <a href="#cmmc" class="nav-link" onclick="closeNav()">CMMC</a>
+  <a href="#defense" class="nav-link" onclick="closeNav()">Defense</a>
+  <a href="#pitch" class="nav-link" onclick="closeNav()">The Pitch</a>
+  <a href="mailto:tonymomoh@icloud.com?subject=Sentinel%20US%20%E2%80%94%20Let%27s%20Talk&body=Hi%20Tony%2C%0A%0AI%20saw%20the%20Sentinel%20US%20demo%20and%20I%E2%80%99d%20like%20to%20discuss%20further.%0A%0A" class="nav-cta" onclick="closeNav()">Get in Touch</a>
+</div>
+<div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
 
 <main>
 
