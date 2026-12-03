@@ -319,6 +319,25 @@ body.nav-open{overflow:hidden}
 .start-demo-btn:hover{transform:translateY(-1px);box-shadow:0 0 50px rgba(0,228,184,.25)}
 .start-demo-btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
 
+/* ── NEWS STRIP ── */
+.news-strip{padding:0;border-bottom:1px solid var(--border);background:var(--panel);overflow:hidden}
+.news-strip .container{padding-top:28px;padding-bottom:28px}
+.news-strip-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.news-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.news-cards{grid-template-columns:1fr}}
+.news-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden}
+.news-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px}
+.news-card:first-child::before{background:var(--red)}
+.news-card:last-child::before{background:var(--amber)}
+.news-source{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.news-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.news-dot.red{background:var(--red)}.news-dot.amber{background:var(--amber)}
+.news-headline{font-size:14px;font-weight:600;color:var(--heading);line-height:1.45;margin-bottom:8px}
+.news-tag{font-size:12px;color:var(--muted);font-style:italic;line-height:1.4}
+.news-cta{margin-top:16px;text-align:center;font-size:13px;color:var(--body);font-weight:500}
+.news-cta a{color:var(--teal);text-decoration:none;font-weight:600}
+.news-cta a:hover{text-decoration:underline}
+
 /* ── PITCH ── */
 #pitch{border-top:1px solid var(--border)}
 .pitch-header{text-align:center;margin-bottom:56px}
@@ -443,6 +462,26 @@ body.nav-open{overflow:hidden}
       <div><span class="hero-stat-val">5.5M</span><span class="hero-stat-label">UK SMEs unprotected</span></div>
       <div><span class="hero-stat-val">10K+</span><span class="hero-stat-label">Defence suppliers at risk</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ══ NEWS TICKER ══ -->
+<section class="news-strip" aria-label="In the headlines">
+  <div class="container">
+    <div class="news-strip-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg> In the headlines</div>
+    <div class="news-cards">
+      <div class="news-card">
+        <div class="news-source"><span class="news-dot red"></span>Metro · 3 Dec 2026</div>
+        <div class="news-headline">"BANK ON A HACK" — AI Minister warns Brits to open second bank accounts after AI-powered cyber attack takes out UK benefits system for 6 days</div>
+        <div class="news-tag">AI Minister Kanishka Narayan: "I personally have two bank accounts"</div>
+      </div>
+      <div class="news-card">
+        <div class="news-source"><span class="news-dot amber"></span>City AM · 3 Dec 2026</div>
+        <div class="news-headline">"AI-ACQUISITIONS" — Goldman Sachs vice chair says AI threats sparking record M&A wave. $1 trillion in cyber deals in first half of 2026</div>
+        <div class="news-tag">Robert Kaplan: "Disruptive models, disruptive events will increase"</div>
+      </div>
+    </div>
+    <div class="news-cta">This is the problem we're solving. <a href="#demo">See how →</a></div>
   </div>
 </section>
 
