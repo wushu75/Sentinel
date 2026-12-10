@@ -274,6 +274,225 @@
             line-height: 1.6;
         }
 
+        /* Demo Section */
+        .demo {
+            padding: 5rem 2rem;
+            background: #0d1220;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .demo-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 180, 130, 0.2);
+            background: #0a0e17;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .demo-toolbar {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            background: #111827;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            gap: 0.5rem;
+        }
+
+        .demo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .demo-dot.red { background: #ff5f57; }
+        .demo-dot.yellow { background: #febc2e; }
+        .demo-dot.green { background: #28c840; }
+
+        .demo-url {
+            flex: 1;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #556677;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            margin-left: 0.5rem;
+        }
+
+        .demo-screen {
+            padding: 2.5rem;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .demo-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .demo-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00b482;
+        }
+
+        .demo-nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .demo-nav span {
+            font-size: 0.75rem;
+            color: #556677;
+        }
+
+        .demo-status-active {
+            color: #00b482 !important;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            flex: 1;
+        }
+
+        .demo-panel {
+            background: rgba(0, 180, 130, 0.04);
+            border: 1px solid rgba(0, 180, 130, 0.1);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+
+        .demo-panel-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #00b482;
+            margin-bottom: 1rem;
+        }
+
+        .demo-compliance-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .demo-compliance-item:last-child { border-bottom: none; }
+
+        .demo-compliance-name {
+            font-size: 0.8rem;
+            color: #99aabb;
+        }
+
+        .demo-compliance-score {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .score-high { background: rgba(0, 180, 130, 0.15); color: #00b482; }
+        .score-mid { background: rgba(255, 180, 0, 0.15); color: #ffb400; }
+        .score-low { background: rgba(255, 60, 60, 0.15); color: #ff4444; }
+
+        .demo-threat-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .demo-threat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 0.6rem;
+            background: rgba(255, 60, 60, 0.04);
+            border-radius: 6px;
+            border-left: 3px solid;
+        }
+
+        .demo-threat-item.critical { border-color: #ff4444; }
+        .demo-threat-item.warning { border-color: #ffb400; }
+        .demo-threat-item.info { border-color: #0090d9; }
+
+        .demo-threat-text {
+            font-size: 0.75rem;
+            color: #99aabb;
+        }
+
+        .demo-threat-time {
+            font-size: 0.65rem;
+            color: #556677;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .demo-bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            height: 100px;
+            margin-top: 0.5rem;
+        }
+
+        .demo-bar {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .demo-bar-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            color: #556677;
+            white-space: nowrap;
+        }
+
+        .demo-bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .demo-stat-card {
+            background: rgba(0, 120, 200, 0.06);
+            border: 1px solid rgba(0, 120, 200, 0.1);
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .demo-stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #00b482;
+        }
+
+        .demo-stat-label {
+            font-size: 0.7rem;
+            color: #667788;
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 768px) {
+            .demo-grid { grid-template-columns: 1fr; }
+            .demo-bottom-row { grid-template-columns: 1fr; }
+        }
+
         /* Alliance Section */
         .alliance {
             padding: 5rem 2rem;
@@ -512,6 +731,95 @@
         </div>
     </section>
 
+    <!-- Demo -->
+    <section class="demo">
+        <div class="section-header">
+            <h2>See Sentinel in Action</h2>
+            <p>AI-powered compliance monitoring and threat detection, purpose-built for Gulf frameworks.</p>
+        </div>
+        <div class="demo-container">
+            <div class="demo-wrapper">
+                <div class="demo-toolbar">
+                    <div class="demo-dot red"></div>
+                    <div class="demo-dot yellow"></div>
+                    <div class="demo-dot green"></div>
+                    <div class="demo-url">sentinel-gulf.app/dashboard</div>
+                </div>
+                <div class="demo-screen">
+                    <div class="demo-header-row">
+                        <div class="demo-logo">SENTINEL <span style="font-weight:400;font-size:0.8rem;color:#556677;">Gulf Dashboard</span></div>
+                        <div class="demo-nav">
+                            <span class="demo-status-active">Overview</span>
+                            <span>Compliance</span>
+                            <span>Threats</span>
+                            <span>Reports</span>
+                        </div>
+                    </div>
+                    <div class="demo-grid">
+                        <div class="demo-panel">
+                            <div class="demo-panel-title">Compliance Status</div>
+                            <div class="demo-compliance-item">
+                                <span class="demo-compliance-name">NCA ECC-2:2024</span>
+                                <span class="demo-compliance-score score-high">94%</span>
+                            </div>
+                            <div class="demo-compliance-item">
+                                <span class="demo-compliance-name">SAMA Cyber Framework</span>
+                                <span class="demo-compliance-score score-high">91%</span>
+                            </div>
+                            <div class="demo-compliance-item">
+                                <span class="demo-compliance-name">NCNICC-1:2025</span>
+                                <span class="demo-compliance-score score-mid">78%</span>
+                            </div>
+                            <div class="demo-compliance-item">
+                                <span class="demo-compliance-name">UAE IA Standard</span>
+                                <span class="demo-compliance-score score-high">89%</span>
+                            </div>
+                            <div class="demo-compliance-item">
+                                <span class="demo-compliance-name">ISO 27001</span>
+                                <span class="demo-compliance-score score-high">96%</span>
+                            </div>
+                        </div>
+                        <div class="demo-panel">
+                            <div class="demo-panel-title">Live Threat Feed — GCC</div>
+                            <div class="demo-threat-feed">
+                                <div class="demo-threat-item critical">
+                                    <span class="demo-threat-text">Ransomware variant detected — UAE energy sector IOCs</span>
+                                    <span class="demo-threat-time">2m ago</span>
+                                </div>
+                                <div class="demo-threat-item warning">
+                                    <span class="demo-threat-text">Phishing campaign targeting Saudi financial institutions</span>
+                                    <span class="demo-threat-time">14m ago</span>
+                                </div>
+                                <div class="demo-threat-item info">
+                                    <span class="demo-threat-text">NCA advisory: updated ECC controls for cloud workloads</span>
+                                    <span class="demo-threat-time">1h ago</span>
+                                </div>
+                                <div class="demo-threat-item warning">
+                                    <span class="demo-threat-text">Credential stuffing attempt — Qatar telecom sector</span>
+                                    <span class="demo-threat-time">2h ago</span>
+                                </div>
+                                <div class="demo-threat-item critical">
+                                    <span class="demo-threat-text">APT group C2 infrastructure shift — Gulf IPs flagged</span>
+                                    <span class="demo-threat-time">3h ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-bottom-row">
+                        <div class="demo-stat-card">
+                            <div class="demo-stat-value">2,847</div>
+                            <div class="demo-stat-label">Threats Blocked Today</div>
+                        </div>
+                        <div class="demo-stat-card">
+                            <div class="demo-stat-value">99.7%</div>
+                            <div class="demo-stat-label">Compliance Uptime (30 days)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Alliance -->
     <section class="alliance">
         <div class="section-header">
@@ -579,6 +887,7 @@
     <footer>
         <p>&copy; 2026 Sentinel Cyber Defence. All rights reserved. | <a href="mailto:tonymomoh@icloud.com">tonymomoh@icloud.com</a></p>
         <p style="margin-top: 0.5rem;">UK &middot; US &middot; Gulf</p>
+        <p style="margin-top: 1rem;"><a href="https://tonymomoh.co.uk/" target="_blank" rel="noopener">Designed by Tony Momoh</a></p>
     </footer>
 
 </body>
