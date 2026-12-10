@@ -734,8 +734,8 @@
     <!-- Demo -->
     <section class="demo">
         <div class="section-header">
-            <h2>See Sentinel in Action</h2>
-            <p>AI-powered compliance monitoring and threat detection, purpose-built for Gulf frameworks.</p>
+            <h2>Live Threat Detection</h2>
+            <p>Watch Sentinel identify, classify, and neutralise threats targeting Gulf infrastructure in real time. Click any alert for the full analysis.</p>
         </div>
         <div class="demo-container">
             <div class="demo-wrapper">
@@ -743,82 +743,108 @@
                     <div class="demo-dot red"></div>
                     <div class="demo-dot yellow"></div>
                     <div class="demo-dot green"></div>
-                    <div class="demo-url">sentinel-gulf.app/dashboard</div>
+                    <div class="demo-url">sentinel-gulf.app/threat-monitor</div>
                 </div>
                 <div class="demo-screen">
+                    <!-- Top Bar -->
                     <div class="demo-header-row">
-                        <div class="demo-logo">SENTINEL <span style="font-weight:400;font-size:0.8rem;color:#556677;">Gulf Dashboard</span></div>
-                        <div class="demo-nav">
-                            <span class="demo-status-active">Overview</span>
-                            <span>Compliance</span>
-                            <span>Threats</span>
-                            <span>Reports</span>
+                        <div class="demo-logo">SENTINEL <span style="font-weight:400;font-size:0.8rem;color:#556677;">Gulf — Threat Monitor</span></div>
+                        <div style="display:flex;align-items:center;gap:1rem;">
+                            <span id="demoShieldStatus" style="font-size:0.7rem;color:#556677;display:flex;align-items:center;gap:0.4rem;">
+                                <span id="shieldDot" style="width:8px;height:8px;border-radius:50%;background:#556677;display:inline-block;"></span>
+                                AI Shield Standby
+                            </span>
+                            <span id="demoDefMode" style="font-size:0.65rem;padding:0.25rem 0.6rem;border-radius:4px;background:rgba(85,102,119,0.15);color:#556677;text-transform:uppercase;letter-spacing:1px;">Standby</span>
                         </div>
                     </div>
-                    <div class="demo-grid">
-                        <div class="demo-panel">
-                            <div class="demo-panel-title">Compliance Status</div>
-                            <div class="demo-compliance-item">
-                                <span class="demo-compliance-name">NCA ECC-2:2024</span>
-                                <span class="demo-compliance-score score-high">94%</span>
+
+                    <!-- Stat Counters -->
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0;">
+                        <div style="text-align:center;padding:1rem;background:rgba(0,180,130,0.04);border:1px solid rgba(0,180,130,0.1);border-radius:10px;">
+                            <div id="counterBlocked" style="font-size:1.8rem;font-weight:800;color:#00b482;">0</div>
+                            <div style="font-size:0.65rem;color:#667788;margin-top:0.2rem;">Threats Blocked</div>
+                            <div style="font-size:0.6rem;color:#445566;">Today</div>
+                        </div>
+                        <div style="text-align:center;padding:1rem;background:rgba(255,180,0,0.04);border:1px solid rgba(255,180,0,0.1);border-radius:10px;">
+                            <div id="counterInvestigating" style="font-size:1.8rem;font-weight:800;color:#ffb400;">0</div>
+                            <div style="font-size:0.65rem;color:#667788;margin-top:0.2rem;">Under Investigation</div>
+                            <div style="font-size:0.6rem;color:#445566;">Active</div>
+                        </div>
+                        <div style="text-align:center;padding:1rem;background:rgba(255,60,60,0.04);border:1px solid rgba(255,60,60,0.1);border-radius:10px;">
+                            <div id="counterCritical" style="font-size:1.8rem;font-weight:800;color:#ff4444;">0</div>
+                            <div style="font-size:0.65rem;color:#667788;margin-top:0.2rem;">Critical Alerts</div>
+                            <div style="font-size:0.6rem;color:#445566;">Needs Attention</div>
+                        </div>
+                    </div>
+
+                    <!-- Compliance + Network Scan Row -->
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+                        <div style="padding:1rem;background:rgba(0,180,130,0.04);border:1px solid rgba(0,180,130,0.1);border-radius:10px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <div>
+                                    <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:#667788;">Gulf Compliance Check</div>
+                                    <div style="font-size:0.9rem;color:#99aabb;margin-top:0.3rem;">NCA ECC-2:2024 · SAMA · UAE IA</div>
+                                </div>
+                                <span id="complianceStatus" style="font-size:0.7rem;padding:0.25rem 0.6rem;border-radius:4px;background:rgba(85,102,119,0.15);color:#556677;">Idle</span>
                             </div>
-                            <div class="demo-compliance-item">
-                                <span class="demo-compliance-name">SAMA Cyber Framework</span>
-                                <span class="demo-compliance-score score-high">91%</span>
-                            </div>
-                            <div class="demo-compliance-item">
-                                <span class="demo-compliance-name">NCNICC-1:2025</span>
-                                <span class="demo-compliance-score score-mid">78%</span>
-                            </div>
-                            <div class="demo-compliance-item">
-                                <span class="demo-compliance-name">UAE IA Standard</span>
-                                <span class="demo-compliance-score score-high">89%</span>
-                            </div>
-                            <div class="demo-compliance-item">
-                                <span class="demo-compliance-name">ISO 27001</span>
-                                <span class="demo-compliance-score score-high">96%</span>
+                            <div id="complianceBar" style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;margin-top:0.8rem;overflow:hidden;">
+                                <div id="complianceFill" style="height:100%;width:0%;background:linear-gradient(90deg,#00b482,#0090d9);border-radius:2px;transition:width 0.3s;"></div>
                             </div>
                         </div>
-                        <div class="demo-panel">
-                            <div class="demo-panel-title">Live Threat Feed — GCC</div>
-                            <div class="demo-threat-feed">
-                                <div class="demo-threat-item critical">
-                                    <span class="demo-threat-text">Ransomware variant detected — UAE energy sector IOCs</span>
-                                    <span class="demo-threat-time">2m ago</span>
+                        <div style="padding:1rem;background:rgba(0,120,200,0.04);border:1px solid rgba(0,120,200,0.1);border-radius:10px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <div>
+                                    <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:#667788;">Network Scan</div>
+                                    <div id="networkLabel" style="font-size:0.9rem;color:#99aabb;margin-top:0.3rem;">Press start to begin</div>
                                 </div>
-                                <div class="demo-threat-item warning">
-                                    <span class="demo-threat-text">Phishing campaign targeting Saudi financial institutions</span>
-                                    <span class="demo-threat-time">14m ago</span>
-                                </div>
-                                <div class="demo-threat-item info">
-                                    <span class="demo-threat-text">NCA advisory: updated ECC controls for cloud workloads</span>
-                                    <span class="demo-threat-time">1h ago</span>
-                                </div>
-                                <div class="demo-threat-item warning">
-                                    <span class="demo-threat-text">Credential stuffing attempt — Qatar telecom sector</span>
-                                    <span class="demo-threat-time">2h ago</span>
-                                </div>
-                                <div class="demo-threat-item critical">
-                                    <span class="demo-threat-text">APT group C2 infrastructure shift — Gulf IPs flagged</span>
-                                    <span class="demo-threat-time">3h ago</span>
-                                </div>
+                                <span id="networkStatus" style="font-size:0.7rem;padding:0.25rem 0.6rem;border-radius:4px;background:rgba(85,102,119,0.15);color:#556677;">Ready</span>
+                            </div>
+                            <div id="networkBar" style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;margin-top:0.8rem;overflow:hidden;">
+                                <div id="networkFill" style="height:100%;width:0%;background:linear-gradient(90deg,#0090d9,#00b482);border-radius:2px;transition:width 0.3s;"></div>
                             </div>
                         </div>
                     </div>
-                    <div class="demo-bottom-row">
-                        <div class="demo-stat-card">
-                            <div class="demo-stat-value">2,847</div>
-                            <div class="demo-stat-label">Threats Blocked Today</div>
+
+                    <!-- Alert Feed -->
+                    <div style="padding:1rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:10px;min-height:180px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+                            <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:#667788;">Alert Feed</div>
+                            <span id="alertCount" style="font-size:0.7rem;color:#556677;">0 alerts</span>
                         </div>
-                        <div class="demo-stat-card">
-                            <div class="demo-stat-value">99.7%</div>
-                            <div class="demo-stat-label">Compliance Uptime (30 days)</div>
+                        <div id="alertFeed" style="display:flex;flex-direction:column;gap:0.5rem;">
+                            <div style="text-align:center;padding:1.5rem;color:#445566;font-size:0.85rem;" id="alertPlaceholder">Waiting for scan to begin...</div>
                         </div>
+                    </div>
+
+                    <!-- Footer Status -->
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:0.8rem;border-top:1px solid rgba(255,255,255,0.04);">
+                        <div style="display:flex;gap:1.5rem;">
+                            <span style="font-size:0.65rem;color:#445566;">3,842 endpoints</span>
+                            <span style="font-size:0.65rem;color:#445566;">AI models loaded</span>
+                            <span style="font-size:0.65rem;color:#445566;">GCC supply chain</span>
+                            <span style="font-size:0.65rem;color:#445566;">v2.4.1-gulf</span>
+                        </div>
+                        <span id="liveStatus" style="font-size:0.65rem;color:#556677;">Live mode standby</span>
+                    </div>
+
+                    <!-- Run Button -->
+                    <div style="text-align:center;margin-top:1.5rem;">
+                        <button id="runSimBtn" onclick="runSimulation()" style="padding:0.8rem 2.5rem;border-radius:8px;border:1px solid rgba(0,180,130,0.4);background:linear-gradient(135deg,rgba(0,180,130,0.15),rgba(0,120,200,0.1));color:#00b482;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.3s;letter-spacing:0.5px;">
+                            ▶ Run Threat Simulation
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Alert Detail Modal -->
+    <div id="alertModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:1000;justify-content:center;align-items:center;" onclick="if(event.target===this)closeModal()">
+        <div style="background:#111827;border:1px solid rgba(0,180,130,0.2);border-radius:12px;max-width:550px;width:90%;padding:2rem;position:relative;">
+            <button onclick="closeModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:#667788;cursor:pointer;font-size:1.2rem;">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
 
     <!-- Alliance -->
     <section class="alliance">
@@ -887,8 +913,205 @@
     <footer>
         <p>&copy; 2026 Sentinel Cyber Defence. All rights reserved. | <a href="mailto:tonymomoh@icloud.com">tonymomoh@icloud.com</a></p>
         <p style="margin-top: 0.5rem;">UK &middot; US &middot; Gulf</p>
-        <p style="margin-top: 1rem;"><a href="https://tonymomoh.co.uk/" target="_blank" rel="noopener">Designed by Tony Momoh</a></p>
+        <p style="margin-top: 1rem;">Built with 🖤 from London by <a href="https://tonymomoh.co.uk/" target="_blank" rel="noopener">tonymomoh.co.uk</a></p>
     </footer>
+
+<script>
+const threats = [
+    { severity:'critical', text:'Ransomware variant (LockBit 4.0) detected — UAE energy sector IOCs matched', source:'UAE-ENERGY-014', origin:'Iran-aligned APT', target:'Abu Dhabi oil infrastructure', action:'Isolated 3 endpoints, blocked C2 callback to 185.*.*.72', framework:'UAE IA Standard — Incident Class A', mitre:'T1486 (Data Encrypted for Impact)' },
+    { severity:'critical', text:'APT group MuddyWater C2 infrastructure shift — 12 Gulf IPs flagged', source:'GCC-APT-TRACK', origin:'State-sponsored (Iran)', target:'Saudi government networks', action:'Updated firewall rules, notified NCA SOC via automated channel', framework:'NCA ECC-2:2024 — Section 4.3 Threat Intelligence', mitre:'T1071.001 (Web Protocols)' },
+    { severity:'warning', text:'Spear-phishing campaign targeting Saudi banking sector — SAMA alert', source:'SAMA-ALERT-2847', origin:'Financially motivated group', target:'Saudi commercial banks', action:'Blocked 847 emails, quarantined 12 attachments, updated mail gateway rules', framework:'SAMA Cyber Security Framework — Domain 3', mitre:'T1566.001 (Spearphishing Attachment)' },
+    { severity:'warning', text:'Credential stuffing attack on Qatar telecom provider — 14K attempts/min', source:'QA-TEL-091', origin:'Botnet (Eastern Europe)', target:'Qatar telecom customer portals', action:'Rate limiting engaged, CAPTCHA enforced, 892 IPs blocked', framework:'Qatar NIA Policy — Section 7.2', mitre:'T1110.004 (Credential Stuffing)' },
+    { severity:'critical', text:'Supply chain compromise attempt — malicious npm package targeting GCC devs', source:'GCC-SUPPLY-003', origin:'Unknown threat actor', target:'GCC software supply chains', action:'Package blocked at registry, 4 developer machines scanned clean', framework:'NCA NCNICC-1:2025 — Supply Chain Controls', mitre:'T1195.002 (Supply Chain Compromise)' },
+    { severity:'info', text:'NCA advisory: updated ECC controls for sovereign cloud workloads effective Jan 2027', source:'NCA-ADV-2026-18', origin:'Saudi NCA', target:'All regulated entities', action:'Compliance rules updated, gap analysis scheduled for next cycle', framework:'NCA ECC-2:2024 Amendment 3', mitre:'N/A — Regulatory update' },
+    { severity:'warning', text:'DDoS attack mitigated — Bahrain financial services sector — 340Gbps peak', source:'BH-FIN-022', origin:'Hacktivist group', target:'Bahrain banking infrastructure', action:'Traffic scrubbed, legitimate traffic rerouted, zero downtime', framework:'Bahrain PDPL — Incident Response', mitre:'T1498 (Network Denial of Service)' },
+    { severity:'critical', text:'Zero-day exploit attempt on UAE government portal — CVE-2026-48291', source:'UAE-GOV-ZERO', origin:'Advanced persistent threat', target:'UAE federal e-services', action:'WAF rule deployed in 90 seconds, vendor notified, patch pending', framework:'UAE IA Standard — Vulnerability Management', mitre:'T1190 (Exploit Public-Facing Application)' },
+    { severity:'warning', text:'Data exfiltration attempt blocked — Saudi healthcare records — 2.1GB staged', source:'SA-HEALTH-007', origin:'Ransomware group (BlackCat variant)', target:'Saudi Ministry of Health contractor', action:'Egress blocked, staged data quarantined, forensic image captured', framework:'Saudi PDPL — Article 19 Breach Notification', mitre:'T1041 (Exfiltration Over C2 Channel)' },
+    { severity:'info', text:'SAMA framework compliance scan complete — 94.2% score — 3 minor gaps identified', source:'SAMA-SCAN-AUTO', origin:'Sentinel automated scan', target:'Internal compliance posture', action:'Gap report generated, remediation tickets created for IAM controls', framework:'SAMA Cyber Security Framework — Full Audit', mitre:'N/A — Compliance scan' }
+];
+
+let simRunning = false;
+let alertIndex = 0;
+let blocked = 0;
+let investigating = 0;
+let critical = 0;
+let alertsShown = 0;
+
+function animateCounter(el, target, duration) {
+    const start = parseInt(el.textContent.replace(/,/g,'')) || 0;
+    const range = target - start;
+    const startTime = performance.now();
+    function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(start + range * eased);
+        el.textContent = current.toLocaleString();
+        if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+function addAlert(threat) {
+    const placeholder = document.getElementById('alertPlaceholder');
+    if (placeholder) placeholder.remove();
+
+    const feed = document.getElementById('alertFeed');
+    const div = document.createElement('div');
+    const colors = { critical:'#ff4444', warning:'#ffb400', info:'#0090d9' };
+    const bgs = { critical:'rgba(255,60,60,0.06)', warning:'rgba(255,180,0,0.06)', info:'rgba(0,144,217,0.06)' };
+    const labels = { critical:'CRITICAL', warning:'WARNING', info:'INFO' };
+
+    div.style.cssText = `display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.8rem;background:${bgs[threat.severity]};border-radius:6px;border-left:3px solid ${colors[threat.severity]};cursor:pointer;transition:all 0.3s;opacity:0;transform:translateY(-10px);`;
+    div.innerHTML = `
+        <span style="font-size:0.6rem;padding:0.15rem 0.4rem;border-radius:3px;background:${colors[threat.severity]}22;color:${colors[threat.severity]};font-weight:700;white-space:nowrap;">${labels[threat.severity]}</span>
+        <span style="font-size:0.75rem;color:#99aabb;flex:1;">${threat.text}</span>
+        <span style="font-size:0.65rem;color:#556677;white-space:nowrap;">Just now</span>
+    `;
+    div.onmouseenter = () => div.style.background = `${bgs[threat.severity].replace('0.06','0.12')}`;
+    div.onmouseleave = () => div.style.background = bgs[threat.severity];
+    div.onclick = () => showAlertDetail(threat);
+
+    feed.insertBefore(div, feed.firstChild);
+    requestAnimationFrame(() => { div.style.opacity = '1'; div.style.transform = 'translateY(0)'; });
+
+    alertsShown++;
+    document.getElementById('alertCount').textContent = alertsShown + ' alert' + (alertsShown !== 1 ? 's' : '');
+
+    if (threat.severity === 'critical') {
+        critical++;
+        animateCounter(document.getElementById('counterCritical'), critical, 400);
+    } else if (threat.severity === 'warning') {
+        investigating++;
+        animateCounter(document.getElementById('counterInvestigating'), investigating, 400);
+    }
+    blocked += Math.floor(Math.random() * 300) + 50;
+    animateCounter(document.getElementById('counterBlocked'), blocked, 600);
+}
+
+function showAlertDetail(t) {
+    const colors = { critical:'#ff4444', warning:'#ffb400', info:'#0090d9' };
+    document.getElementById('modalContent').innerHTML = `
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.2rem;">
+            <span style="font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:3px;background:${colors[t.severity]}22;color:${colors[t.severity]};font-weight:700;">${t.severity.toUpperCase()}</span>
+            <span style="font-size:0.7rem;color:#667788;">${t.source}</span>
+        </div>
+        <h3 style="font-size:1.05rem;color:#fff;margin-bottom:1.2rem;line-height:1.4;">${t.text}</h3>
+        <div style="display:grid;gap:0.8rem;">
+            <div style="padding:0.8rem;background:rgba(255,255,255,0.03);border-radius:8px;">
+                <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:1px;color:#667788;margin-bottom:0.3rem;">Origin</div>
+                <div style="font-size:0.85rem;color:#bbccdd;">${t.origin}</div>
+            </div>
+            <div style="padding:0.8rem;background:rgba(255,255,255,0.03);border-radius:8px;">
+                <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:1px;color:#667788;margin-bottom:0.3rem;">Target</div>
+                <div style="font-size:0.85rem;color:#bbccdd;">${t.target}</div>
+            </div>
+            <div style="padding:0.8rem;background:rgba(0,180,130,0.06);border:1px solid rgba(0,180,130,0.1);border-radius:8px;">
+                <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:1px;color:#00b482;margin-bottom:0.3rem;">Sentinel Response</div>
+                <div style="font-size:0.85rem;color:#bbccdd;">${t.action}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+                <div style="padding:0.8rem;background:rgba(255,255,255,0.03);border-radius:8px;">
+                    <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:1px;color:#667788;margin-bottom:0.3rem;">Framework</div>
+                    <div style="font-size:0.8rem;color:#bbccdd;">${t.framework}</div>
+                </div>
+                <div style="padding:0.8rem;background:rgba(255,255,255,0.03);border-radius:8px;">
+                    <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:1px;color:#667788;margin-bottom:0.3rem;">MITRE ATT&CK</div>
+                    <div style="font-size:0.8rem;color:#bbccdd;">${t.mitre}</div>
+                </div>
+            </div>
+        </div>
+    `;
+    const modal = document.getElementById('alertModal');
+    modal.style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('alertModal').style.display = 'none';
+}
+
+function runSimulation() {
+    if (simRunning) return;
+    simRunning = true;
+    alertIndex = 0; blocked = 0; investigating = 0; critical = 0; alertsShown = 0;
+
+    const btn = document.getElementById('runSimBtn');
+    btn.textContent = '● Simulation Running...';
+    btn.style.color = '#ff4444';
+    btn.style.borderColor = 'rgba(255,60,60,0.4)';
+    btn.style.background = 'linear-gradient(135deg,rgba(255,60,60,0.1),rgba(255,60,60,0.05))';
+
+    // Activate shield
+    document.getElementById('shieldDot').style.background = '#00b482';
+    document.getElementById('shieldDot').style.boxShadow = '0 0 8px rgba(0,180,130,0.5)';
+    document.getElementById('demoShieldStatus').style.color = '#00b482';
+    document.getElementById('demoShieldStatus').querySelector('span:last-child') || (document.getElementById('demoShieldStatus').childNodes[2].textContent = ' AI Shield Active');
+    document.getElementById('demoShieldStatus').lastChild.textContent = ' AI Shield Active';
+    document.getElementById('demoDefMode').textContent = 'DEFENCE MODE';
+    document.getElementById('demoDefMode').style.background = 'rgba(0,180,130,0.15)';
+    document.getElementById('demoDefMode').style.color = '#00b482';
+    document.getElementById('liveStatus').textContent = 'Live mode active';
+    document.getElementById('liveStatus').style.color = '#00b482';
+
+    // Clear feed
+    document.getElementById('alertFeed').innerHTML = '';
+    document.getElementById('alertCount').textContent = '0 alerts';
+    document.getElementById('counterBlocked').textContent = '0';
+    document.getElementById('counterInvestigating').textContent = '0';
+    document.getElementById('counterCritical').textContent = '0';
+
+    // Compliance scan
+    document.getElementById('complianceStatus').textContent = 'Scanning...';
+    document.getElementById('complianceStatus').style.color = '#ffb400';
+    document.getElementById('complianceStatus').style.background = 'rgba(255,180,0,0.15)';
+    let compProgress = 0;
+    const compInterval = setInterval(() => {
+        compProgress += 2;
+        document.getElementById('complianceFill').style.width = compProgress + '%';
+        if (compProgress >= 100) {
+            clearInterval(compInterval);
+            document.getElementById('complianceStatus').textContent = '94.2% Compliant';
+            document.getElementById('complianceStatus').style.color = '#00b482';
+            document.getElementById('complianceStatus').style.background = 'rgba(0,180,130,0.15)';
+        }
+    }, 80);
+
+    // Network scan
+    document.getElementById('networkStatus').textContent = 'Scanning...';
+    document.getElementById('networkStatus').style.color = '#0090d9';
+    document.getElementById('networkStatus').style.background = 'rgba(0,144,217,0.15)';
+    document.getElementById('networkLabel').textContent = 'Scanning 3,842 endpoints...';
+    let netProgress = 0;
+    const netInterval = setInterval(() => {
+        netProgress += 1.5;
+        document.getElementById('networkFill').style.width = netProgress + '%';
+        document.getElementById('networkLabel').textContent = `Scanning endpoint ${Math.floor(netProgress * 38.42)} of 3,842...`;
+        if (netProgress >= 100) {
+            clearInterval(netInterval);
+            document.getElementById('networkStatus').textContent = 'Complete';
+            document.getElementById('networkStatus').style.color = '#00b482';
+            document.getElementById('networkStatus').style.background = 'rgba(0,180,130,0.15)';
+            document.getElementById('networkLabel').textContent = '3,842 endpoints scanned — 2 anomalies flagged';
+        }
+    }, 100);
+
+    // Drip alerts
+    function nextAlert() {
+        if (alertIndex < threats.length) {
+            addAlert(threats[alertIndex]);
+            alertIndex++;
+            setTimeout(nextAlert, 1200 + Math.random() * 1800);
+        } else {
+            btn.textContent = '✓ Simulation Complete — Run Again';
+            btn.style.color = '#00b482';
+            btn.style.borderColor = 'rgba(0,180,130,0.4)';
+            btn.style.background = 'linear-gradient(135deg,rgba(0,180,130,0.15),rgba(0,120,200,0.1))';
+            simRunning = false;
+        }
+    }
+    setTimeout(nextAlert, 800);
+}
+</script>
 
 </body>
 </html>
