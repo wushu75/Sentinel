@@ -444,10 +444,10 @@ body.nav-open{overflow:hidden}
       See the live demo
     </a>
     <div class="hero-stats">
-      <div><span class="hero-stat-val">700K</span><span class="hero-stat-label">Daily attacks on UAE alone</span></div>
-      <div><span class="hero-stat-val">35%</span><span class="hero-stat-label">Gulf attacks targeting UAE</span></div>
-      <div><span class="hero-stat-val">$4B+</span><span class="hero-stat-label">Saudi cyber spending</span></div>
-      <div><span class="hero-stat-val">56%</span><span class="hero-stat-label">Gulf ransomware hits UAE</span></div>
+      <div><span class="hero-stat-val">800K+</span><span class="hero-stat-label">Daily attacks on UAE (CSC, May 2026)</span></div>
+      <div><span class="hero-stat-val">2,700</span><span class="hero-stat-label">Attacks per week on Gulf orgs</span></div>
+      <div><span class="hero-stat-val">600+</span><span class="hero-stat-label">Iran cyber ops in 20 days</span></div>
+      <div><span class="hero-stat-val">40+</span><span class="hero-stat-label">Terror groups traced by UAE CSC</span></div>
     </div>
   </div>
 </section>
@@ -461,17 +461,17 @@ body.nav-open{overflow:hidden}
     </div>
     <div class="news-cards">
       <div class="news-card">
-        <div class="news-source"><span class="news-dot red"></span>CRITICAL INFRASTRUCTURE</div>
-        <div class="news-headline">UAE absorbs 35% of all Gulf cyberattacks — 500K–700K daily attack attempts on government and critical infrastructure</div>
-        <div class="news-tag">"The Gulf is the most targeted region in the Middle East for state-sponsored cyber operations"</div>
+        <div class="news-source"><span class="news-dot red"></span>UAE CYBER SECURITY COUNCIL · 2026</div>
+        <div class="news-headline">Iran launched wiper malware targeting UAE desalination plants, power stations, and water networks — 800,000+ daily attacks confirmed</div>
+        <div class="news-tag">"Different types of wiper malware were used in attempts targeting electricity, water, desalination, education and healthcare" — Dr Al Kuwaiti, UAE CSC</div>
       </div>
       <div class="news-card">
-        <div class="news-source"><span class="news-dot amber"></span>REGULATORY ACCELERATION</div>
-        <div class="news-headline">Saudi NCA ECC-2:2024 and NCNICC-1:2025 mandate AI-ready cyber defences for all government suppliers and CNI operators</div>
-        <div class="news-tag">Non-compliance penalties include contract exclusion and up to SAR 5M fines under the new frameworks</div>
+        <div class="news-source"><span class="news-dot amber"></span>AWS DATA CENTRES · MARCH 2026</div>
+        <div class="news-headline">Iranian drones struck two AWS data centres in UAE and one in Bahrain — first military attack on a hyperscale cloud provider in history</div>
+        <div class="news-tag">25 AWS services went down completely, 34 others degraded — banking, payments, and government systems disrupted across the Gulf</div>
       </div>
     </div>
-    <div class="news-cta">Sentinel Gulf is building the region's sovereign AI shield · <a href="#demo">See the demo →</a></div>
+    <div class="news-cta">Sentinel Gulf is building the region's sovereign AI cyber shield · <a href="#demo">See the demo →</a></div>
   </div>
 </section>
 
@@ -700,133 +700,133 @@ function updateDemoTime(){
 }
 updateDemoTime(); setInterval(updateDemoTime,1000);
 
-/* ── Gulf Threat data ── */
+/* ── Gulf Threat data — based on real 2026 Gulf cyber incidents ── */
 const threats = [
-  { sev:'critical', title:'AI-generated spear phishing targeting Aramco supplier', meta:'procurement@supplier.sa · GPT-generated', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'AI Phishing', source:'External · 185.220.x.x (IR)', target:'procurement@supplier.sa', confidence:97, mitre:'T1566.001 — Spearphishing Attachment',
-      summary:'An AI-generated email impersonating an Aramco procurement officer was intercepted. Language analysis detected synthetic writing patterns with 97% confidence. The email contained a weaponised PDF attachment designed to deploy a remote access trojan targeting OT network credentials.',
+  { sev:'critical', title:'Handala wiper malware targeting desalination plant', meta:'UAE water infrastructure · destructive payload', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'Wiper Malware', source:'External · Iran-linked Handala Hack Team', target:'Desalination plant SCADA (Abu Dhabi)', confidence:98, mitre:'T1485 — Data Destruction',
+      summary:'Handala wiper malware detected targeting desalination plant control systems. The UAE Cyber Security Council confirmed wiper campaigns targeting electricity, water, desalination, and healthcare in 2026. Sentinel intercepted the scheduled-task-based wiper before it could execute its data destruction routine on the SCADA control network.',
       timeline:[
-        {dot:'red',text:'Inbound email received from spoofed aramco.com subdomain',time:'09:42:01'},
-        {dot:'amber',text:'AI language model detected synthetic writing patterns',time:'09:42:01'},
-        {dot:'blue',text:'Attachment sandboxed — RAT payload targeting ICS credentials identified',time:'09:42:02'},
-        {dot:'teal',text:'Email quarantined · sender domain blocked · SOC notified',time:'09:42:03'}
+        {dot:'red',text:'Anomalous scheduled task created on SCADA controller — wiper signature match',time:'02:14:01'},
+        {dot:'red',text:'Payload matched Handala wiper variant — destructive intent confirmed',time:'02:14:03'},
+        {dot:'blue',text:'Wiper designed to overwrite MBR + delete OT configuration files',time:'02:14:04'},
+        {dot:'teal',text:'Task killed · controller isolated · UAE CSC CERT notified',time:'02:14:06'}
       ]}},
-  { sev:'critical', title:'Deepfake voice call — CEO impersonation', meta:'Banking executive · synthetic voice', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'Deepfake Voice', source:'VoIP · +971 4 xxx xxxx', target:'Head of Treasury (direct line)', confidence:94, mitre:'T1598.004 — Phishing for Information via Voice',
-      summary:'A synthetic voice clone of the CEO attempted to authorise an urgent wire transfer of $2.4M to a Hong Kong account. Sentinel\'s voice biometric analysis detected spectral anomalies consistent with AI voice synthesis. Call was terminated and flagged to compliance.',
+  { sev:'critical', title:'Shamoon 4.0 variant — Saudi energy infrastructure', meta:'15,000 workstations · Eastern Province', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'Wiper / Espionage', source:'External · Iranian state-sponsored APT33 (Elfin)', target:'Saudi energy company (Eastern Province)', confidence:96, mitre:'T1561.002 — Disk Structure Wipe',
+      summary:'A Shamoon 4.0 variant was detected attempting to propagate across the energy company network. Reports in January 2026 confirmed Shamoon 4.0 struck Saudi energy infrastructure, compromising ~15,000 workstations. Sentinel\'s behavioural analysis identified the lateral movement and disk-wiping payload before it could activate, isolating the entry point.',
       timeline:[
-        {dot:'red',text:'Inbound call matched CEO voice profile — flagged for analysis',time:'10:28:14'},
-        {dot:'amber',text:'Real-time spectral analysis detected synthesis artefacts',time:'10:28:18'},
-        {dot:'blue',text:'Voice biometric confidence: 94% synthetic',time:'10:28:19'},
-        {dot:'teal',text:'Call terminated · treasury team alerted · incident logged',time:'10:28:22'}
+        {dot:'red',text:'Lateral movement detected — SMB propagation across OT-adjacent subnets',time:'03:41:22'},
+        {dot:'red',text:'Payload analysis: Shamoon 4.0 variant — disk structure wipe capability',time:'03:41:28'},
+        {dot:'blue',text:'15,247 endpoints at risk — propagation blocked at network boundary',time:'03:41:30'},
+        {dot:'teal',text:'Entry point isolated · NCA CERT + Aramco CSIRT notified',time:'03:41:35'}
       ]}},
-  { sev:'high', title:'OT network anomaly — SCADA system probing', meta:'Oil & gas facility · ICS protocol', action:'investigating', actionLabel:'Investigating',
-    detail:{ type:'OT Intrusion', source:'Internal · SCADA controller 10.0.4.17', target:'Pipeline control system (PCS-GULF-07)', confidence:88, mitre:'T0846 — Remote System Discovery (ICS)',
-      summary:'Anomalous Modbus TCP traffic detected on the pipeline control network. An unauthorised device is probing SCADA controllers, attempting to enumerate connected PLCs. Traffic pattern matches reconnaissance behaviour associated with Iranian APT groups targeting Gulf oil infrastructure.',
+  { sev:'high', title:'DDoS campaign on UAE federal government portals', meta:'DieNet hacktivist group · multi-vector', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'DDoS', source:'External · DieNet botnet (Iran-aligned hacktivist)', target:'UAE federal government websites', confidence:94, mitre:'T1498.001 — Direct Network Flood',
+      summary:'DieNet, an Iran-aligned hacktivist group, launched coordinated DDoS attacks against UAE federal government websites in March 2026. The UAE CSC traced cyberattacks to 40+ terror organisations across 20+ countries. Sentinel detected the multi-vector flood and activated automatic mitigation before services were disrupted.',
       timeline:[
-        {dot:'amber',text:'Unusual Modbus TCP traffic spike on OT network segment',time:'11:14:33'},
-        {dot:'red',text:'Unauthorised device probing SCADA controllers identified',time:'11:14:45'},
-        {dot:'blue',text:'Traffic pattern matches known Iranian APT OT reconnaissance TTPs',time:'11:15:01'},
-        {dot:'amber',text:'OT segment isolated from IT network · investigation in progress',time:'11:15:08'}
+        {dot:'red',text:'Volumetric traffic spike — 847 Gbps targeting gov.ae endpoints',time:'09:22:04'},
+        {dot:'amber',text:'Attack fingerprint matched DieNet botnet infrastructure',time:'09:22:06'},
+        {dot:'blue',text:'Multi-vector: DNS amplification + HTTP/2 rapid reset + SYN flood',time:'09:22:08'},
+        {dot:'teal',text:'Traffic scrubbed · geo-blocks applied · all portals remained online',time:'09:22:11'}
       ]}},
-  { sev:'medium', title:'Brute force on government portal', meta:'8,247 attempts · IP 91.215.x.x', action:'blocked', actionLabel:'Auto-blocked',
-    detail:{ type:'Brute Force', source:'External · 91.215.x.x (Proxy chain)', target:'portal.gov.ae:443', confidence:99, mitre:'T1110.001 — Password Guessing',
-      summary:'A distributed brute force attack targeting the government services portal was detected and automatically blocked. 8,247 authentication attempts from a proxy chain over 6 minutes. Rate limiting and geo-blocking engaged.',
+  { sev:'critical', title:'AI-phishing wave targeting Al Rajhi Bank', meta:'Saudi banking sector · AI-generated BEC', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'AI Phishing', source:'External · Iran-linked operators (dark web nexus)', target:'Al Rajhi Bank operations staff', confidence:97, mitre:'T1566.001 — Spearphishing Attachment',
+      summary:'Part of the 600+ cyber operations Iran launched against Saudi banks in 20 days during the 2026 conflict. AI-generated spear phishing emails impersonating SAMA compliance officers were sent to Al Rajhi Bank operations staff with weaponised attachments. Sentinel detected synthetic writing patterns and sandboxed the payload.',
       timeline:[
-        {dot:'amber',text:'Authentication rate anomaly detected on government portal',time:'12:01:12'},
-        {dot:'red',text:'8,247 failed attempts in 6 minutes — brute force confirmed',time:'12:07:18'},
-        {dot:'teal',text:'Source IP chain blocked · proxy ranges added to blocklist',time:'12:07:19'},
-        {dot:'teal',text:'Portal rate limiting increased to hardened mode',time:'12:07:20'}
+        {dot:'red',text:'12 AI-generated emails impersonating SAMA detected in 90 seconds',time:'10:08:41'},
+        {dot:'amber',text:'NLP analysis: 97% synthetic writing confidence across all 12',time:'10:08:42'},
+        {dot:'blue',text:'Attachments sandboxed — credential harvester targeting SWIFT access',time:'10:08:44'},
+        {dot:'teal',text:'All emails quarantined · sender domains blocked · SAMA CERT notified',time:'10:08:46'}
       ]}},
-  { sev:'critical', title:'Ransomware targeting banking infrastructure', meta:'AI-polymorphic · SWIFT system adjacent', action:'blocked', actionLabel:'Quarantined',
-    detail:{ type:'Ransomware', source:'External · compromised vendor email', target:'operations@bank.ae', confidence:99, mitre:'T1486 — Data Encrypted for Impact',
-      summary:'An AI-polymorphic ransomware payload was detected targeting systems adjacent to the SWIFT messaging network. The payload mutates its signature on each execution, evading traditional antivirus. Sentinel\'s behavioural analysis in sandbox caught the encryption routine before it could reach financial systems.',
+  { sev:'high', title:'IoT camera reconnaissance — Iranian APT42', meta:'Check Point confirmed · UAE/Qatar/Kuwait/Bahrain', action:'investigating', actionLabel:'Investigating',
+    detail:{ type:'IoT Reconnaissance', source:'External · Iranian APT42 (Charming Kitten)', target:'Internet-connected cameras across Gulf facilities', confidence:88, mitre:'T1595.002 — Vulnerability Scanning',
+      summary:'Check Point traced break-in attempts on internet-connected cameras in the UAE, Qatar, Kuwait, and Bahrain to Iranian hackers, starting February 28 — the day the conflict began. The probing targets security cameras at government buildings, oil facilities, and financial institutions to map physical security layouts.',
       timeline:[
-        {dot:'amber',text:'Encrypted attachment from vendor flagged for deep analysis',time:'13:47:04'},
-        {dot:'red',text:'Sandbox execution revealed file encryption behaviour',time:'13:47:11'},
-        {dot:'red',text:'AI-polymorphic signature mutation confirmed — SWIFT proximity alert',time:'13:47:14'},
-        {dot:'teal',text:'Attachment quarantined · all endpoints scanned · SAMA CERT notified',time:'13:47:16'}
+        {dot:'amber',text:'Mass scanning of RTSP/ONVIF camera endpoints detected across Gulf IPs',time:'11:14:33'},
+        {dot:'red',text:'Scan origin: Iranian APT42 infrastructure confirmed by Check Point IOCs',time:'11:14:45'},
+        {dot:'blue',text:'Targets: government, oil & gas, banking facility cameras in 4 Gulf states',time:'11:15:01'},
+        {dot:'amber',text:'Camera firmware patched · default credentials rotated · feeds isolated',time:'11:15:08'}
       ]}},
-  { sev:'high', title:'Supply chain attack on government contractor', meta:'npm:config-loader CVE-2026-7823', action:'critical-a', actionLabel:'Patching',
-    detail:{ type:'Supply Chain', source:'npm registry · config-loader@3.2.1', target:'9 government digital services', confidence:92, mitre:'T1195.002 — Compromise Software Supply Chain',
-      summary:'A critical vulnerability in config-loader (CVE-2026-7823) enables remote code execution via prototype pollution. 9 government digital services depend on the affected version. Automated patching has been initiated in coordination with the NCA.',
+  { sev:'critical', title:'Wiper targeting UAE power station', meta:'UAE CSC confirmed · electricity infrastructure', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'Wiper Malware', source:'External · Iran state-linked operators', target:'UAE electricity generation facility', confidence:95, mitre:'T1485 — Data Destruction',
+      summary:'UAE cybersecurity chief Dr Al Kuwaiti confirmed in November 2026 that Iran used "different types of wiper malware in attempts targeting electricity, water, desalination, education and healthcare." This alert shows Sentinel intercepting a wiper payload targeting a power station\'s operational control systems before it could execute.',
       timeline:[
-        {dot:'red',text:'CVE-2026-7823 published — critical severity (CVSS 9.6)',time:'08:22:00'},
-        {dot:'amber',text:'Dependency scan: 9 government services running vulnerable version',time:'08:22:03'},
-        {dot:'blue',text:'Automated patch deployment initiated across CI/CD pipeline',time:'08:25:00'},
-        {dot:'amber',text:'6 of 9 services patched · 3 pending staging validation',time:'09:30:00'}
+        {dot:'red',text:'Wiper payload detected on power station engineering workstation',time:'01:33:07'},
+        {dot:'red',text:'Malware attempting to overwrite ICS configuration databases',time:'01:33:09'},
+        {dot:'blue',text:'Variant analysis: custom wiper — scheduled task execution method',time:'01:33:11'},
+        {dot:'teal',text:'Workstation isolated · OT network air-gapped · UAE CSC CERT notified',time:'01:33:14'}
       ]}},
-  { sev:'high', title:'Deepfake video in virtual board meeting', meta:'Abu Dhabi holding company · synthetic participant', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'Deepfake Video', source:'External · spoofed Teams invite', target:'Quarterly board review', confidence:91, mitre:'T1534 — Internal Spearphishing',
-      summary:'A synthetic video participant joined the quarterly board meeting of a major Abu Dhabi holding company via a spoofed Teams invite. Sentinel\'s real-time facial analysis detected inconsistencies in lip-sync, lighting, and micro-expressions. The participant was removed before any sensitive information was disclosed.',
+  { sev:'high', title:'Handala breach of Gulf oil corporation', meta:'Confidential financial data exfiltrated', action:'critical-a', actionLabel:'Containing',
+    detail:{ type:'Data Breach / Espionage', source:'External · Handala Hack Team (Iran MOIS-linked)', target:'Gulf oil corporation (UAE)', confidence:92, mitre:'T1560.001 — Archive via Utility',
+      summary:'In March 2026, Handala Hack Team breached a UAE oil corporation and stole confidential data including sensitive financial information — confirmed by Positive Technologies research. Sentinel detected the data staging and archive creation, triggering containment before the full dataset could be exfiltrated.',
       timeline:[
-        {dot:'amber',text:'Unrecognised participant joined board meeting via external link',time:'14:02:33'},
-        {dot:'red',text:'Facial analysis flagged lip-sync and micro-expression anomalies',time:'14:02:41'},
-        {dot:'blue',text:'Deepfake confidence: 91% synthetic — participant frozen',time:'14:02:44'},
-        {dot:'teal',text:'Participant removed · meeting link rotated · board notified',time:'14:02:48'}
+        {dot:'red',text:'Anomalous archive creation detected — 2.4GB of financial documents',time:'04:02:33'},
+        {dot:'red',text:'Exfiltration attempt to known Handala C2 infrastructure identified',time:'04:02:41'},
+        {dot:'blue',text:'IOC match: Handala tooling confirmed — MOIS-linked operation',time:'04:02:44'},
+        {dot:'teal',text:'C2 channel severed · data transfer blocked · UAE CSC notified',time:'04:02:48'}
       ]}},
-  { sev:'medium', title:'Credential stuffing on fintech platform', meta:'app.fintech.sa · 2,341 attempts', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'Credential Stuffing', source:'Botnet · distributed IPs (18 countries)', target:'app.fintech.sa', confidence:96, mitre:'T1110.004 — Credential Stuffing',
-      summary:'A distributed credential stuffing attack was detected across 2,341 login attempts using leaked credentials from a third-party breach. Sentinel cross-referenced with known breach databases and blocked all attempts. SAMA compliance team notified.',
+  { sev:'medium', title:'DDoS on Batelco Bahrain telecom', meta:'Hacktivist collective · service degradation', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'DDoS', source:'External · Iran-aligned hacktivist collective', target:'Batelco (Bahrain telecommunications)', confidence:96, mitre:'T1498 — Network Denial of Service',
+      summary:'Batelco, Bahrain\'s largest telecom operator, was among entities targeted by Iran-aligned hacktivists during the 2026 conflict. Kuwait, Qatar, and Bahrain all reported mobile, ISP, and DNS disruptions. Sentinel detected the flood targeting Batelco\'s customer-facing infrastructure and activated scrubbing.',
       timeline:[
-        {dot:'amber',text:'Login failure rate exceeded threshold on fintech platform',time:'15:41:08'},
-        {dot:'red',text:'2,341 attempts from 18 countries using breached credential pairs',time:'15:44:22'},
-        {dot:'teal',text:'All source IPs blocked · affected accounts locked for reset',time:'15:44:24'},
-        {dot:'teal',text:'SAMA CERT notified · breach notification sent to 156 users',time:'15:45:00'}
+        {dot:'amber',text:'Traffic anomaly on Batelco DNS and customer portal endpoints',time:'15:41:08'},
+        {dot:'red',text:'DDoS confirmed — 312 Gbps sustained flood from botnet cluster',time:'15:44:22'},
+        {dot:'teal',text:'Traffic scrubbing activated · legitimate traffic prioritised',time:'15:44:24'},
+        {dot:'teal',text:'Attack mitigated in 47 seconds · zero customer-facing downtime',time:'15:45:00'}
       ]}},
-  { sev:'low', title:'Unusual VPN login from new location', meta:'a.hassan@corp.sa · Tbilisi, GE', action:'investigating', actionLabel:'Flagged',
-    detail:{ type:'Anomalous Access', source:'IP 185.172.x.x · Tbilisi, Georgia', target:'a.hassan@corp.sa', confidence:62, mitre:'T1078 — Valid Accounts',
-      summary:'User a.hassan logged in from Tbilisi, Georgia. This location has not been associated with this account before. The user\'s previous session was 2 hours ago from Riyadh. The login used valid MFA but the location change warrants review.',
+  { sev:'medium', title:'Credential attack on Riyadh Bank portal', meta:'Dark web credential dump · 4,100+ attempts', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'Credential Stuffing', source:'Dark web · leaked credentials from third-party breach', target:'Riyadh Bank online banking portal', confidence:96, mitre:'T1110.004 — Credential Stuffing',
+      summary:'Riyadh Bank was among Saudi banking entities targeted during the 2026 conflict. Dark web monitoring detected corporate data relating to UAE, Saudi Arabia, and Kuwait being traded. Sentinel blocked a credential stuffing wave using leaked credential pairs against the online banking portal.',
       timeline:[
-        {dot:'amber',text:'VPN login from new geolocation: Tbilisi, Georgia',time:'16:33:41'},
-        {dot:'blue',text:'Previous session: Riyadh, 2 hours ago — travel unlikely',time:'16:33:42'},
-        {dot:'blue',text:'MFA was valid · session limited to read-only pending review',time:'16:33:43'},
-        {dot:'amber',text:'User contacted for verification · awaiting response',time:'16:34:00'}
+        {dot:'amber',text:'Login failure rate surged to 847/min on Riyadh Bank portal',time:'12:33:41'},
+        {dot:'red',text:'4,127 attempts using dark web credential dump — 14 countries',time:'12:33:52'},
+        {dot:'teal',text:'All source IPs blocked · affected accounts flagged for password reset',time:'12:33:54'},
+        {dot:'teal',text:'SAMA CERT notified · customer advisory issued',time:'12:34:00'}
       ]}},
-  { sev:'critical', title:'APT espionage — energy sector targeted', meta:'State-sponsored · Iranian APT indicators', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'State-Actor Espionage', source:'External · 77.91.x.x (IR) — APT33 indicators', target:'engineering-docs.energy.sa', confidence:96, mitre:'T1560.001 — Archive via Utility',
-      summary:'A sophisticated intrusion targeting a Saudi energy company was detected. The attacker used a compromised contractor VPN credential to access the engineering document server containing sensitive pipeline design specifications. Data was being staged for exfiltration via encrypted archives. Attack pattern matches APT33 (Iranian state-sponsored, also known as Elfin).',
+  { sev:'critical', title:'Multi-vector attack on UAE aviation sector', meta:'UAE CSC confirmed Aug 2026 · aviation + energy', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'Multi-Vector Campaign', source:'External · coordinated state-actor operation', target:'UAE aviation infrastructure', confidence:95, mitre:'T1190 — Exploit Public-Facing Application',
+      summary:'On August 10, 2026, the UAE CSC confirmed national cybersecurity teams detected and neutralised a coordinated, multi-vector cyberattack targeting aviation, energy, and education — the third publicly confirmed critical-infrastructure campaign against the UAE in 2026. Sentinel detected the initial intrusion vector targeting aviation booking and operations systems.',
       timeline:[
-        {dot:'red',text:'Anomalous VPN login from known APT33-associated infrastructure',time:'03:12:44'},
-        {dot:'red',text:'Access to restricted pipeline engineering documents detected',time:'03:13:02'},
-        {dot:'blue',text:'Data staging identified — 1.2GB compressed into encrypted archive',time:'03:14:18'},
-        {dot:'teal',text:'Session terminated · VPN credentials revoked · NCA CERT notified',time:'03:14:22'}
+        {dot:'red',text:'Coordinated probing detected across aviation booking + ops systems',time:'06:18:07'},
+        {dot:'red',text:'Multi-vector: phishing + infrastructure intrusion + malware deployment',time:'06:18:12'},
+        {dot:'blue',text:'Attack pattern: third confirmed campaign of 2026 — state-actor TTPs',time:'06:18:15'},
+        {dot:'teal',text:'All vectors blocked · UAE CSC coordination activated · sectors alerted',time:'06:18:19'}
       ]}},
-  { sev:'high', title:'AI-crafted invoice fraud — construction contract', meta:'finance@developer.ae · AED 3.2M', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'Business Email Compromise', source:'External · compromised contractor domain', target:'finance@developer.ae', confidence:93, mitre:'T1566.002 — Spearphishing Link',
-      summary:'An AI-crafted invoice for AED 3.2M was sent from a compromised construction contractor email domain. The invoice matched the format, tone, and payment schedule of legitimate progress payments but directed funds to a new account in Turkey. Sentinel flagged the bank detail change and writing style anomalies.',
+  { sev:'high', title:'HEXANE APT targeting Saudi telecom operator', meta:'Oil & gas + telecom reconnaissance', action:'investigating', actionLabel:'Investigating',
+    detail:{ type:'State-Actor Espionage', source:'External · HEXANE (Iranian APT group)', target:'Saudi telecommunications provider', confidence:89, mitre:'T1133 — External Remote Services',
+      summary:'HEXANE, an Iranian APT group known to target oil and gas, telecommunications, aviation, and ISP organisations in the Gulf, was detected conducting reconnaissance against a Saudi telecom operator. MITRE ATT&CK attributes HEXANE with targeting Gulf critical infrastructure for espionage.',
       timeline:[
-        {dot:'amber',text:'Invoice received — matches known contractor template',time:'09:12:33'},
-        {dot:'red',text:'Bank details changed from known account — high risk flag',time:'09:12:34'},
-        {dot:'blue',text:'NLP analysis: writing style 93% likely AI-generated',time:'09:12:35'},
-        {dot:'teal',text:'Invoice quarantined · contractor contacted · finance team warned',time:'09:12:38'}
+        {dot:'amber',text:'Unusual DNS queries from known HEXANE C2 domain against telecom infra',time:'08:12:33'},
+        {dot:'red',text:'VPN credential brute force from HEXANE-attributed IP ranges',time:'08:12:44'},
+        {dot:'blue',text:'Reconnaissance pattern matches HEXANE playbook — telecom sector focus',time:'08:12:50'},
+        {dot:'amber',text:'Access attempts blocked · NCA CERT + telecom CSIRT notified',time:'08:12:55'}
       ]}},
-  { sev:'medium', title:'TLS certificate expiring — payment gateway', meta:'pay.bank.sa · 2 days left', action:'investigating', actionLabel:'Alert sent',
-    detail:{ type:'Certificate Expiry', source:'Internal · pay.bank.sa', target:'All payment processing services', confidence:100, mitre:'N/A — Configuration Management',
-      summary:'The TLS certificate for pay.bank.sa expires in 2 days. Automated renewal failed due to a DNS validation issue. The DevOps team and SAMA compliance officer have been alerted with specific remediation steps.',
+  { sev:'low', title:'Kuwait International Airport systems probe', meta:'Airport infrastructure · reconnaissance scan', action:'investigating', actionLabel:'Flagged',
+    detail:{ type:'Reconnaissance', source:'External · Iran-aligned hacktivist infrastructure', target:'Kuwait International Airport IT systems', confidence:68, mitre:'T1595.001 — Active Scanning',
+      summary:'Kuwait International Airport was among entities targeted by Iran-aligned hacktivists during the 2026 conflict. DieNet, 313 Team, and Dark Storm Team hit Gulf airports including Bahrain, Sharjah, and Kuwait. Sentinel detected early-stage reconnaissance scanning of airport systems.',
       timeline:[
-        {dot:'amber',text:'Certificate expiry warning — 2 days remaining',time:'08:00:00'},
-        {dot:'red',text:'Auto-renewal failed — DNS-01 validation timeout',time:'08:00:05'},
-        {dot:'blue',text:'Root cause: DNS provider rate limit during validation',time:'08:00:10'},
-        {dot:'amber',text:'DevOps + SAMA compliance officer alerted with manual renewal steps',time:'08:01:00'}
+        {dot:'amber',text:'Port scanning detected on Kuwait airport public-facing infrastructure',time:'14:00:00'},
+        {dot:'blue',text:'Scan origin: IP range associated with 313 Team hacktivist group',time:'14:00:05'},
+        {dot:'blue',text:'Targets: passenger systems, flight operations, cargo management',time:'14:00:10'},
+        {dot:'amber',text:'Scanning IPs blocked · airport IT team alerted · monitoring elevated',time:'14:01:00'}
       ]}},
-  { sev:'critical', title:'Zero-day exploit targeting smart city platform', meta:'IoT gateway · kernel-level', action:'blocked', actionLabel:'Blocked',
-    detail:{ type:'Zero-Day Exploit', source:'External · lateral movement from compromised IoT sensor', target:'Smart city management platform (NEOM)', confidence:95, mitre:'T1210 — Exploitation of Remote Services',
-      summary:'A kernel-level exploit attempt was detected on the smart city management platform, originating from a compromised IoT environmental sensor. The exploit targets an unpatched vulnerability in the MQTT broker service. Sentinel\'s behavioural monitoring caught the privilege escalation attempt before it could reach the city management console.',
+  { sev:'critical', title:'Intune wiper exploit — Gulf enterprise', meta:'Microsoft Intune MDM · mass device wipe', action:'blocked', actionLabel:'Blocked',
+    detail:{ type:'Wiper via MDM', source:'External · Handala Hack Team (Iran MOIS)', target:'Gulf enterprise (3,400 mobile devices)', confidence:97, mitre:'T1485 — Data Destruction',
+      summary:'Handala Hack Team demonstrated the Intune wiper technique against Stryker Corp, remotely wiping 200,000+ devices via compromised Microsoft Intune. Sentinel detected the same TTP being attempted against a Gulf enterprise\'s MDM platform — the attacker had compromised an Intune admin account and was staging mass wipe commands.',
       timeline:[
-        {dot:'red',text:'Kernel-level anomaly detected on smart city platform — privilege escalation',time:'04:18:07'},
-        {dot:'red',text:'Source traced to compromised IoT sensor — lateral movement confirmed',time:'04:18:08'},
-        {dot:'blue',text:'MQTT broker vulnerability identified — no public patch available',time:'04:18:09'},
-        {dot:'teal',text:'MQTT service disabled · platform isolated · NCA CERT notified',time:'04:18:12'}
+        {dot:'red',text:'Anomalous Intune admin session — bulk device wipe commands staged',time:'03:18:07'},
+        {dot:'red',text:'TTP match: Handala Intune wiper — 3,400 devices in wipe queue',time:'03:18:09'},
+        {dot:'blue',text:'Admin credential compromise confirmed — phished via spoofed M365 login',time:'03:18:11'},
+        {dot:'teal',text:'Wipe commands cancelled · admin account disabled · Intune locked down',time:'03:18:14'}
       ]}},
-  { sev:'high', title:'NCA ECC-2:2024 compliance gap detected', meta:'4 controls failing · audit deadline approaching', action:'critical-a', actionLabel:'Action needed',
-    detail:{ type:'Regulatory Compliance', source:'Internal · automated compliance scan', target:'NCA ECC-2:2024 certification', confidence:100, mitre:'N/A — Compliance Framework',
-      summary:'Automated NCA ECC-2:2024 compliance scan identified 4 failing controls: unencrypted data at rest (ECC-2.3.1), outdated access management policy (ECC-2.1.4), missing security awareness training records (ECC-2.5.2), and incomplete incident response procedures (ECC-2.7.1). NCA audit deadline is in 21 days. Remediation steps have been generated.',
+  { sev:'high', title:'NCA OT security directive — compliance gaps found', meta:'OTCC-1:2022 + new NCA OT directive · 6 controls failing', action:'critical-a', actionLabel:'Action needed',
+    detail:{ type:'OT Compliance', source:'Internal · automated compliance scan', target:'NCA OTCC-1:2022 + new OT security directive certification', confidence:100, mitre:'N/A — Compliance Framework',
+      summary:'Saudi NCA mandated enhanced OT security controls for critical infrastructure in May 2026, covering network segmentation, ICS monitoring, MFA for OT remote access, encrypted SCADA communications, vulnerability assessments, OT incident response, and supply chain verification. Automated scan found 6 of 54 controls failing with audit deadline in 18 days.',
       timeline:[
-        {dot:'amber',text:'Scheduled NCA ECC-2:2024 compliance scan initiated',time:'06:00:00'},
-        {dot:'red',text:'4 of 54 controls failing — ECC-2.3.1, ECC-2.1.4, ECC-2.5.2, ECC-2.7.1',time:'06:04:33'},
-        {dot:'blue',text:'Remediation playbook generated for each failing control',time:'06:04:35'},
-        {dot:'amber',text:'Compliance officer notified · 21 days to NCA audit deadline',time:'06:05:00'}
+        {dot:'amber',text:'Scheduled NCA OTCC-1:2022 + OT directive compliance scan initiated',time:'06:00:00'},
+        {dot:'red',text:'6 controls failing: IT/OT segmentation, SCADA encryption, MFA, 3 others',time:'06:04:33'},
+        {dot:'blue',text:'Remediation playbook generated — prioritised by NCA criticality rating',time:'06:04:35'},
+        {dot:'amber',text:'OT compliance officer notified · 18 days to NCA audit deadline',time:'06:05:00'}
       ]}}
 ];
 
