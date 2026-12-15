@@ -324,12 +324,13 @@ body.nav-open{overflow:hidden}
 .news-strip{padding:0;border-bottom:1px solid var(--border);background:var(--panel);overflow:hidden}
 .news-strip .container{padding-top:28px;padding-bottom:28px}
 .news-strip-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
-.news-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.news-cards{grid-template-columns:1fr}}
+.news-cards{display:grid;grid-template-columns:1fr;gap:14px}
+.news-cards--pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:640px){.news-cards--pair{grid-template-columns:1fr}}
 .news-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden}
 .news-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px}
-.news-card:first-child::before{background:var(--red)}
-.news-card:last-child::before{background:var(--amber)}
+.news-card--red::before{background:var(--red)}
+.news-card--amber::before{background:var(--amber)}
 .news-source{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .news-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .news-dot.red{background:var(--red)}.news-dot.amber{background:var(--amber)}
@@ -471,12 +472,19 @@ body.nav-open{overflow:hidden}
   <div class="container">
     <div class="news-strip-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg> In the headlines</div>
     <div class="news-cards">
-      <div class="news-card">
+      <div class="news-card news-card--red" style="border-color:rgba(255,77,106,0.25);background:rgba(255,77,106,0.06)">
+        <div class="news-source"><span class="news-dot red" style="animation:pulse 1.5s ease-in-out infinite"></span>City AM · 15 Dec 2026 · BREAKING</div>
+        <div class="news-headline">"CYBER FEARS GRIP THE CITY" — Hargreaves Lansdown breached, customer data stolen. Kroll reports 42,000% surge in cyber incident calls. AI driving down cost of attacks. Firms face 30–60 days to recover.</div>
+        <div class="news-tag">Sentinel responds in under 60 seconds.</div>
+      </div>
+    </div>
+    <div class="news-cards--pair">
+      <div class="news-card news-card--red">
         <div class="news-source"><span class="news-dot red"></span>Metro · 3 Dec 2026</div>
         <div class="news-headline">"BANK ON A HACK" — AI Minister warns Brits to open second bank accounts after AI-powered cyber attack takes out UK benefits system for 6 days</div>
         <div class="news-tag">AI Minister Kanishka Narayan: "I personally have two bank accounts"</div>
       </div>
-      <div class="news-card">
+      <div class="news-card news-card--amber">
         <div class="news-source"><span class="news-dot amber"></span>City AM · 3 Dec 2026</div>
         <div class="news-headline">"AI-ACQUISITIONS" — Goldman Sachs vice chair says AI threats sparking record M&A wave. $1 trillion in cyber deals in first half of 2026</div>
         <div class="news-tag">Robert Kaplan: "Disruptive models, disruptive events will increase"</div>
@@ -845,6 +853,24 @@ const threats = [
         {dot:'red',text:'3 of 42 controls failing — C.5.3, C.4.1, C.7.2',time:'06:04:33'},
         {dot:'blue',text:'Remediation playbook generated for each failing control',time:'06:04:35'},
         {dot:'amber',text:'Defence compliance officer notified · 28 days to MOD re-qualification',time:'06:05:00'}
+      ]}},
+  { sev:'critical', title:'Hargreaves Lansdown data breach detected', meta:'Customer PII exfiltrated · financial sector', action:'critical-a', actionLabel:'Escalated',
+    detail:{ type:'Data Breach — Financial Services', source:'External · compromised API endpoint', target:'Customer records (names, DOB, NI numbers)', confidence:98, mitre:'T1530 — Data from Cloud Storage Object',
+      summary:'Sentinel detected indicators matching the Hargreaves Lansdown breach pattern — customer names, dates of birth, and National Insurance numbers exfiltrated via a compromised API endpoint. Two of Britain\'s biggest financial firms breached within five days. Kroll reports a 42,000% surge in cyber incident response calls. Sentinel flagged anomalous API traffic 47 seconds before data left the network.',
+      timeline:[
+        {dot:'red',text:'Anomalous bulk API query pattern detected on customer endpoint',time:'02:14:33'},
+        {dot:'red',text:'PII field access rate 400x above baseline — exfiltration in progress',time:'02:14:38'},
+        {dot:'blue',text:'Data egress blocked at network boundary — 94% of records protected',time:'02:14:41'},
+        {dot:'teal',text:'API credentials revoked · ICO notification drafted · forensics initiated',time:'02:14:44'}
+      ]}},
+  { sev:'high', title:'AI-generated attack cost reduction detected', meta:'Automated exploit toolkit · commodity pricing', action:'investigating', actionLabel:'Monitoring',
+    detail:{ type:'AI Threat Intelligence', source:'Dark web monitoring · automated marketplaces', target:'UK SME attack surface', confidence:89, mitre:'T1588.005 — Obtain Capabilities: Exploits',
+      summary:'Sentinel\'s dark web intelligence feed has identified AI-generated exploit toolkits being sold at commodity prices — attack costs have dropped 90% in 12 months. City AM reports AI is "driving down the cost of the cyberattack." Sentinel\'s threat model has been updated to reflect the increased volume of low-cost, AI-automated attacks targeting UK businesses.',
+      timeline:[
+        {dot:'amber',text:'Dark web marketplace listing: AI exploit toolkit at £50 (prev. £5,000+)',time:'08:22:00'},
+        {dot:'red',text:'Toolkit analysis: generates polymorphic phishing + ransomware payloads',time:'08:24:15'},
+        {dot:'blue',text:'Threat model updated — increased attack volume expected across UK SMEs',time:'08:30:00'},
+        {dot:'amber',text:'Defence supply chain alert issued · enhanced monitoring activated',time:'08:31:00'}
       ]}}
 ];
 
